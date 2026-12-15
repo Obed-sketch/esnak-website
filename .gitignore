@@ -1,0 +1,13 @@
+# .gitignore — files Git should never track.
+# One pattern per line. Lines starting with # are comments.
+
+# Operating-system junk
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
+.idea/
+
+# Local preview / build leftovers
+*.log

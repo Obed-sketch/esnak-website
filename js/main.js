@@ -1,10 +1,11 @@
 /* ==========================================================================
    ESNAK — js/main.js
    --------------------------------------------------------------------------
-   JavaScript adds BEHAVIOUR to the page. This file does three small jobs:
+   JavaScript adds BEHAVIOUR to the page. This file does four small jobs:
      1. Mobile menu open/close
      2. Scroll-reveal animation (sections fade in as you scroll)
      3. Automatic copyright year in the footer
+     4. Contact form + chat bubble (message relay to the founder)
 
    The whole file is wrapped in an IIFE — an immediately-invoked function
    expression: (function () { ... })();
@@ -78,5 +79,113 @@
   var yearEl = document.getElementById("year");
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  /* ------------------------------------------------------------------------
+     JOB 4 — Contact form + chat bubble (message relay)
+
+     HOW IT WORKS: this static page cannot send messages by itself, so the
+     form POSTs JSON to a tiny relay — a free Cloudflare Worker that
+     forwards each message to the founder's Telegram. The bot token lives
+     ONLY in the Worker's secrets, never in this page (anyone can read
+     page code, so a secret here would be stolen).
+
+     ACTIVATION: replace the placeholder RELAY_URL below with the deployed
+     Worker URL (steps in README.md, "Activating contact + analytics").
+     Until then the forms validate normally and then honestly tell the
+     visitor the channel is being connected — no fake "sent" message.
+     ------------------------------------------------------------------------ */
+  var RELAY_URL = "https://REPLACE-WITH-YOUR-WORKER.workers.dev/message";
+
+  function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+  /* One wiring function serves both forms (contact section + chat panel):
+     same fields, same validation, same relay. "source" tells the founder
+     which form a message came through. */
+  function wireMessageForm(formId, statusId, source) {
+    var form = document.getElementById(formId);
+    var status = document.getElementById(statusId);
+    if (!form || !status) return;
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault(); // stop the browser reloading the page
+      var data = new FormData(form);
+      var name = (data.get("name") || "").toString().trim();
+      var email = (data.get("email") || "").toString().trim();
+      var organization = (data.get("organization") || "").toString().trim();
+      var message = (data.get("message") || "").toString().trim();
+      var honeypot = (data.get("_honey") || "").toString();
+
+      status.className = "form-status";
+      if (!name || !message) {
+        status.textContent = "Please add your name and a message.";
+        status.classList.add("err");
+        return;
+      }
+      if (!validEmail(email)) {
+        status.textContent = "Please add a valid email so Esnak can reply.";
+        status.classList.add("err");
+        return;
+      }
+      if (RELAY_URL.indexOf("REPLACE-WITH-YOUR-WORKER") !== -1) {
+        /* Relay not connected yet — be honest instead of pretending. */
+        status.textContent = "The message channel is being connected — please follow the toolkit, books and channel links below, and check back soon.";
+        status.classList.add("err");
+        return;
+      }
+
+      var btn = form.querySelector("button[type=submit]");
+      btn.disabled = true;
+      status.textContent = "Sending…";
+
+      fetch(RELAY_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name, email: email, organization: organization,
+          message: message, honeypot: honeypot, source: source
+        })
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (body) {
+          if (!res.ok || body.ok === false) throw new Error(body.error || ("HTTP " + res.status));
+          form.reset();
+          status.textContent = "Message sent — me daa se! Esnak will reply to your email.";
+          status.classList.add("ok");
+        });
+      }).catch(function (err) {
+        console.error("Message relay error:", err);
+        status.textContent = "Sorry, that didn't go through. Please try again in a moment.";
+        status.classList.add("err");
+      }).finally(function () { btn.disabled = false; });
+    });
+  }
+
+  wireMessageForm("contact-form", "cf-status", "esnak-website contact form");
+  wireMessageForm("chat-form", "ch-status", "esnak-website chat bubble");
+
+  /* Chat bubble open/close, with keyboard support: Escape closes, focus
+     moves into the panel on open and back to the bubble on close. */
+  var fab = document.getElementById("chat-fab");
+  var panel = document.getElementById("chat-panel");
+  var closeBtn = document.getElementById("chat-close");
+
+  if (fab && panel && closeBtn) {
+    var setOpen = function (open) {
+      panel.classList.toggle("open", open);
+      fab.setAttribute("aria-expanded", String(open));
+      if (open) {
+        var first = document.getElementById("ch-name");
+        if (first) first.focus();
+      } else {
+        fab.focus();
+      }
+    };
+    fab.addEventListener("click", function () {
+      setOpen(!panel.classList.contains("open"));
+    });
+    closeBtn.addEventListener("click", function () { setOpen(false); });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && panel.classList.contains("open")) setOpen(false);
+    });
   }
 })();

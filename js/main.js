@@ -8,6 +8,7 @@
      4. Contact form + chat bubble (message relay to the founder)
      5. Newsletter signup (Esnak Threat Brief)
      6. Free ALE risk calculator
+     7. Free interactive training (phishing & information privacy)
 
    The whole file is wrapped in an IIFE — an immediately-invoked function
    expression: (function () { ... })();
@@ -268,5 +269,402 @@
     };
     aleEls.forEach(function (el) { el.addEventListener("input", calcAle); });
     calcAle(); // show the video example numbers on load
+  }
+
+  /* ------------------------------------------------------------------------
+     JOB 7 — Free interactive training: Phishing & Information Privacy
+
+     INPUT -> OUTPUT LEARNING: the visitor reads a scenario (input),
+     chooses an action, and the page immediately responds (output) with
+     whether it was safest, why, and a real-world lesson. Ten steps,
+     scored live, ending in a grade + completion card.
+
+     PRIVACY BY DESIGN: there is no fetch() in this job. Answers and the
+     optional certificate name exist only in this tab's memory. Refresh
+     the page and they are gone. That is the privacy lesson, practised.
+
+     HOW THE DATA WORKS: TRAINING_STEPS is an array of plain objects.
+     Each step has a scenario, a question, options, the index(es) of the
+     safest option(s), feedback, and an optional real-case note.
+     type "single" = radio buttons (pick one);
+     type "multi"  = checkboxes (select all that apply, exact set wins).
+     To add a lesson later, copy one object and edit the words — the
+     engine below does the rest.
+     ------------------------------------------------------------------------ */
+  var TRAINING_STEPS = [
+    {
+      category: "Spot the phish",
+      title: "The payroll emergency",
+      scenario: "From: payroll@city-payroll-secure.example\nSubject: URGENT — direct deposit will fail today\n\n\"We detected a problem with your bank details. Confirm them within 2 hours or your pay will be delayed. Click here and sign in with your work password.\"\n\nThe link goes to city-payroll-secure.example, a domain you have never seen.",
+      question: "What is the safest response?",
+      type: "single",
+      options: [
+        "Click quickly — payroll problems cannot wait",
+        "Reply asking if the email is real",
+        "Do not click. Contact payroll through a known internal number or portal you open yourself",
+        "Forward it to coworkers so they can check first"
+      ],
+      answer: [2],
+      feedback: "Urgency plus a lookalike domain plus a password request is a classic credential phish. Replying only talks to the attacker. Go around the message: use contact details and portals you already trust, and report the email to IT/security.",
+      caseNote: "Real-world tie-in: Texas school districts including Manor ISD ($2.3M) and Crowley ISD (~$2M) lost millions after staff acted on convincing payment emails."
+    },
+    {
+      category: "Spot the phish",
+      title: "Find every red flag",
+      scenario: "From: superintendent.office@district-mail.example\nSubject: Confidential — gift cards for staff awards\n\n\"I am in a meeting and cannot talk. Buy $900 in gift cards now, photograph the codes, and email them to me. Do not tell anyone — this is a surprise. I will reimburse you today.\"",
+      question: "Select ALL the red flags in this message.",
+      type: "multi",
+      options: [
+        "Secrecy: \"do not tell anyone\"",
+        "Unusual payment method: gift-card codes by email",
+        "Authority pressure from a senior leader",
+        "It mentions staff awards, which schools sometimes give",
+        "Urgency with no way to verify by voice"
+      ],
+      answer: [0, 1, 2, 4],
+      feedback: "Four red flags: secrecy, gift cards, authority pressure, and urgency that blocks verification. The award story is just the costume. Any request that mixes secrecy + unusual payment + hurry gets verified through a known channel first.",
+      caseNote: "Gift-card and wire requests from 'executives' are a long-running business-email-compromise pattern — the secrecy is there to stop the one phone call that would expose it."
+    },
+    {
+      category: "Payment fraud",
+      title: "The vendor changed banks",
+      scenario: "You process payments for a school district. Inside a real email thread with a construction vendor, a new message says:\n\n\"Please update our remittance bank account before today's $184,000 payment. New routing and account numbers are attached. The old account is closed, so paying it will delay the project.\"\n\nThe signature and invoice number look right.",
+      question: "What do you do before paying?",
+      type: "single",
+      options: [
+        "Pay the new account — the thread and invoice number match",
+        "Email the sender to confirm the new numbers",
+        "Pause the payment and call the vendor on the phone number already on file, then require a second approver",
+        "Pay half to each account to reduce the risk"
+      ],
+      answer: [2],
+      feedback: "Thread hijacking means real threads carry fake instructions, so matching details prove nothing. Callback to a known number plus dual approval is the control that breaks bank-change fraud. Splitting the payment still sends half to a criminal.",
+      caseNote: "This is the exact pattern behind multi-million-dollar Texas ISD losses — and why Esnak's toolkit starts with vendor_verification.py."
+    },
+    {
+      category: "Spot the phish",
+      title: "The invoice attachment",
+      scenario: "An email from a new supplier address says \"Invoice attached — payment overdue\" with a file named Invoice_1042.zip. A coworker says, \"Just open it, we need to know what we owe.\"",
+      question: "Safest move?",
+      type: "single",
+      options: [
+        "Open it — invoices are routine",
+        "Do not open it. Check whether the supplier and invoice exist in your finance system, and report the email",
+        "Open it on your phone instead of your work computer",
+        "Reply asking them to resend it as a PDF, then open that"
+      ],
+      answer: [1],
+      feedback: "Unexpected compressed attachments are a common malware delivery method, and phones are not a safe sandbox. Verify the debt in the system of record, not from the attachment. A resent PDF from the same untrusted sender proves nothing.",
+      caseNote: "Rule of thumb: the finance system tells you what you owe; an email attachment never does."
+    },
+    {
+      category: "Passwords & MFA",
+      title: "One password everywhere",
+      scenario: "A staff member uses the same memorable password for work email, personal shopping, and a hobby forum. The forum is breached and its password list is sold online.",
+      question: "What best protects the work account now?",
+      type: "single",
+      options: [
+        "Change only the forum password",
+        "Add a number to the same password everywhere",
+        "Use a unique password per account (a password manager helps) plus MFA on work email",
+        "Write the password down and keep it under the keyboard"
+      ],
+      answer: [2],
+      feedback: "Attackers replay breached passwords against work email automatically — called credential stuffing. Unique passwords contain the damage to one site, and MFA means a stolen password alone is not enough.",
+      caseNote: "A password manager turns 'unique everywhere' from impossible to automatic; passkeys and authenticator apps beat SMS codes where available."
+    },
+    {
+      category: "Passwords & MFA",
+      title: "The midnight approval push",
+      scenario: "At 11:40 p.m. your phone buzzes: \"Approve sign-in?\" You are in bed and did not try to sign in. A second push arrives, then a third.",
+      question: "What should you do?",
+      type: "single",
+      options: [
+        "Approve one so the buzzing stops",
+        "Deny it, then report it and change your password — someone likely has it",
+        "Ignore it and go back to sleep; pushes expire",
+        "Approve, then quickly sign out everywhere"
+      ],
+      answer: [1],
+      feedback: "Repeated pushes you did not start — MFA fatigue — usually mean an attacker already has your password and is begging you to open the second door. Deny, report, and change the password. Never approve a sign-in you did not initiate.",
+      caseNote: "Attackers count on tired people tapping Approve. One denial plus a report can stop a full account takeover."
+    },
+    {
+      category: "Information privacy",
+      title: "The helpful spreadsheet",
+      scenario: "A colleague asks you to email a spreadsheet of 2,000 residents — names, addresses, dates of birth and service notes — to their personal email so they can \"finish the report at home tonight.\"",
+      question: "Safest response?",
+      type: "single",
+      options: [
+        "Send it — they are a trusted coworker with a deadline",
+        "Send only half the rows to reduce exposure",
+        "Refuse the personal-email route; share only the fields the report needs, through the approved secure system, with access logged",
+        "Password-protect the file and email the password in the same thread"
+      ],
+      answer: [2],
+      feedback: "Personal email removes access control, logging and retention — and a password in the same thread protects nothing. Data minimization (only needed fields) plus approved channels is the privacy habit: collect, use and share the minimum necessary.",
+      caseNote: "For government and school staff, one forwarded spreadsheet can become a public-records, breach-notification and trust problem all at once."
+    },
+    {
+      category: "Information privacy",
+      title: "What the internet can piece together",
+      scenario: "Your organization posts staff photos with full names and roles, vendor payment schedules, and 'meet the finance team' bios. An attacker is preparing a bank-change scam against your office.",
+      question: "Which public detail helps the attacker most — and should be limited?",
+      type: "single",
+      options: [
+        "The organization's general mission statement",
+        "Who approves payments, when payment runs happen, and which vendors are paid",
+        "The public holiday opening hours",
+        "The main switchboard phone number"
+      ],
+      answer: [1],
+      feedback: "Names, approvers, payment timing and vendor lists let a fraudster craft a perfectly timed, perfectly addressed lie. Public information is not harmless information — review what your pages reveal about money movement and decision-makers.",
+      caseNote: "This is why Esnak's own site publishes research and proof, but no phone numbers, payment details or internal process maps."
+    },
+    {
+      category: "Deepfakes & approval",
+      title: "The director's voice",
+      scenario: "You receive a call that sounds exactly like your finance director: \"I'm travelling. Wire the deposit to the new account in my email within the hour — don't loop in the usual approver, they're on leave.\"",
+      question: "What is the safest response?",
+      type: "single",
+      options: [
+        "Wire it — you recognized the voice",
+        "Ask the caller a question only the director would know, then wire it",
+        "Stop, call the director back on their known number, use the team's code word, and keep dual approval",
+        "Wire a small test amount first"
+      ],
+      answer: [2],
+      feedback: "AI voice cloning needs only seconds of audio, so 'it sounded like them' is no longer proof. Callback to a known number, a pre-agreed code word, and dual approval — with no exceptions for travel or leave — defeat voice deepfakes. Test payments still fund criminals.",
+      caseNote: "Deepfake detections rose sharply in 2026 reporting; Esnak's payment_policy.py builds the code-word and escalation habit into the workflow."
+    },
+    {
+      category: "Final scenario",
+      title: "Everything at once",
+      scenario: "Friday, 4:45 p.m. An email in a vendor thread requests a bank change for Monday's large payment. Minutes later a 'vendor rep' calls to rush you, and a coworker suggests emailing the vendor file — including tax IDs — to a personal address to 'sort it over the weekend.'",
+      question: "What is the strongest sequence?",
+      type: "single",
+      options: [
+        "Update the bank details, take the call as confirmation, and send the file",
+        "Pause the change, verify by callback to the number on file, keep data in approved systems, involve a second approver, and report the pressure attempt",
+        "Delay everything silently until Monday and hope it resolves",
+        "Pay to the old account immediately to beat the deadline"
+      ],
+      answer: [1],
+      feedback: "Pressure + bank change + data movement is the full attack in one scene. Pause, verify outside the message, protect the data, add a second pair of eyes, and report — that sequence is the whole lesson in one move.",
+      caseNote: "Fraudsters love Friday afternoons and holiday weekends, when approvers are away and 'just this once' sounds reasonable. Process is the protection."
+    }
+  ];
+
+  /* Grade bands for the final score. Kept as a tiny pure function so it
+     can be unit-tested without a browser (see README validation notes). */
+  function trainingGrade(score, total) {
+    var pct = total ? score / total : 0;
+    if (pct >= 0.9) return { label: "Fraud Spotter", message: "Excellent — you verified before trusting, every time. Your team needs people like you on the payment run." };
+    if (pct >= 0.7) return { label: "Careful Defender", message: "Strong instincts. Review the steps you missed and the habits below — small pauses stop big losses." };
+    if (pct >= 0.5) return { label: "Getting Safer", message: "You caught the obvious traps. The convincing ones need one habit: verify outside the message, every time." };
+    return { label: "Keep Practising", message: "These scams are designed to fool busy people — that is the point. Restart the lesson and watch for urgency, secrecy and unusual payment requests." };
+  }
+
+  /* Exact-set check: the learner's chosen indexes must match the safest
+     set exactly (order does not matter). Pure function = easy to test. */
+  function trainingIsCorrect(chosen, answer) {
+    if (chosen.length !== answer.length) return false;
+    return answer.every(function (i) { return chosen.indexOf(i) !== -1; });
+  }
+
+  /* A tiny session object holds lesson state (step, score, answered).
+     Keeping state separate from the DOM makes navigation/scoring logic
+     testable in Node with a fake document. */
+  function createTrainingSession(steps) {
+    return {
+      steps: steps, index: 0, score: 0, answered: false, finished: false,
+      current: function () { return this.steps[this.index]; },
+      answer: function (chosen) {
+        if (this.answered || this.finished) return null;
+        var ok = trainingIsCorrect(chosen, this.current().answer);
+        this.answered = true;
+        if (ok) this.score += 1;
+        return ok;
+      },
+      next: function () {
+        if (!this.answered) return false;
+        if (this.index >= this.steps.length - 1) { this.finished = true; return true; }
+        this.index += 1; this.answered = false; return true;
+      },
+      restart: function () {
+        this.index = 0; this.score = 0; this.answered = false; this.finished = false;
+      }
+    };
+  }
+
+  /* Expose the pure logic for tests/learning. Harmless in production:
+     it contains only the lesson questions already visible on the page. */
+  if (typeof window !== "undefined") {
+    window.EsnakFreeTraining = {
+      steps: TRAINING_STEPS,
+      grade: trainingGrade,
+      isCorrect: trainingIsCorrect,
+      createSession: createTrainingSession
+    };
+  }
+
+  /* ---- DOM wiring: render steps, handle input, show output. ---- */
+  var ftStart = document.getElementById("ft-start");
+  var ftQuiz = document.getElementById("ft-quiz");
+  var ftResults = document.getElementById("ft-results");
+
+  if (ftStart && ftQuiz && ftResults) {
+    var session = createTrainingSession(TRAINING_STEPS);
+    var timerId = null, startedAt = 0;
+
+    var el = function (id) { return document.getElementById(id); };
+    var stepCount = el("ft-step-count"), scoreEl = el("ft-score"),
+        timerEl = el("ft-timer"), progress = el("ft-progress"),
+        progressBar = el("ft-progress-bar"), category = el("ft-category"),
+        title = el("ft-title"), scenario = el("ft-scenario"),
+        question = el("ft-question"), optionsBox = el("ft-options"),
+        form = el("ft-form"), status = el("ft-status"),
+        checkBtn = el("ft-check-btn"), feedback = el("ft-feedback"),
+        feedbackTitle = el("ft-feedback-title"),
+        feedbackBody = el("ft-feedback-body"),
+        feedbackCase = el("ft-feedback-case"), nextBtn = el("ft-next-btn");
+
+    function fmtTime(ms) {
+      var s = Math.floor(ms / 1000);
+      return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2);
+    }
+    function startTimer() {
+      startedAt = Date.now();
+      timerEl.textContent = "0:00";
+      clearInterval(timerId);
+      timerId = setInterval(function () {
+        timerEl.textContent = fmtTime(Date.now() - startedAt);
+      }, 1000);
+    }
+
+    /* Render one step: scenario text, then radio/checkbox options built
+       with createElement + textContent (never innerHTML with lesson data,
+       so text can never be interpreted as markup). */
+    function renderStep() {
+      var step = session.current();
+      var total = session.steps.length;
+      stepCount.textContent = "Step " + (session.index + 1) + " of " + total;
+      scoreEl.textContent = "Score: " + session.score + " / " + total;
+      var pct = Math.round((session.index / total) * 100);
+      progressBar.style.width = pct + "%";
+      progress.setAttribute("aria-valuenow", String(pct));
+      category.textContent = step.category;
+      title.textContent = step.title;
+      scenario.textContent = step.scenario;
+      question.textContent = step.question +
+        (step.type === "multi" ? " (select all that apply)" : "");
+      optionsBox.innerHTML = "";
+      step.options.forEach(function (text, i) {
+        var label = document.createElement("label");
+        label.className = "training-option";
+        var input = document.createElement("input");
+        input.type = step.type === "multi" ? "checkbox" : "radio";
+        input.name = "ft-answer";
+        input.value = String(i);
+        var span = document.createElement("span");
+        span.textContent = text;
+        label.appendChild(input);
+        label.appendChild(span);
+        optionsBox.appendChild(label);
+      });
+      status.textContent = ""; status.className = "form-status";
+      feedback.hidden = true;
+      checkBtn.hidden = false;
+      title.focus(); /* move keyboard/screen-reader focus to the new step */
+    }
+
+    function showResults() {
+      clearInterval(timerId);
+      ftQuiz.hidden = true;
+      ftResults.hidden = false;
+      var total = session.steps.length;
+      var grade = trainingGrade(session.score, total);
+      el("ft-result-title").textContent = grade.label;
+      el("ft-final-score").textContent =
+        session.score + " / " + total + "  ·  " + fmtTime(Date.now() - startedAt);
+      el("ft-result-message").textContent = grade.message;
+      var today = new Date().toLocaleDateString("en-US",
+        { year: "numeric", month: "long", day: "numeric" });
+      el("ft-cert-meta").textContent =
+        "Score " + session.score + "/" + total + " · " + grade.label + " · " + today;
+      el("ft-result-title").focus();
+    }
+
+    el("ft-start-btn").addEventListener("click", function () {
+      session.restart();
+      ftStart.hidden = true;
+      ftResults.hidden = true;
+      ftQuiz.hidden = false;
+      startTimer();
+      renderStep();
+    });
+
+    /* Input -> output: grade the answer, lock the options, colour the
+       safest choice, and explain why before allowing Next. */
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (session.answered) return;
+      var chosen = [];
+      optionsBox.querySelectorAll("input:checked").forEach(function (input) {
+        chosen.push(parseInt(input.value, 10));
+      });
+      if (chosen.length === 0) {
+        status.textContent = "Choose an answer first — trust your instincts, then check.";
+        status.className = "form-status err";
+        return;
+      }
+      var step = session.current();
+      var ok = session.answer(chosen);
+      scoreEl.textContent = "Score: " + session.score + " / " + session.steps.length;
+      optionsBox.querySelectorAll(".training-option").forEach(function (label, i) {
+        var input = label.querySelector("input");
+        input.disabled = true;
+        if (step.answer.indexOf(i) !== -1) label.classList.add("is-correct");
+        else if (chosen.indexOf(i) !== -1) label.classList.add("is-wrong");
+      });
+      feedbackTitle.textContent = ok ? "✓ Safest choice" : "✗ That is what the fraudster hopes";
+      feedbackBody.textContent = step.feedback;
+      feedbackCase.textContent = step.caseNote || "";
+      feedback.classList.toggle("wrong", !ok);
+      feedback.hidden = false;
+      checkBtn.hidden = true;
+      nextBtn.textContent =
+        session.index >= session.steps.length - 1 ? "See my result" : "Next step";
+      nextBtn.focus();
+    });
+
+    nextBtn.addEventListener("click", function () {
+      if (!session.next()) return;
+      if (session.finished) {
+        progressBar.style.width = "100%";
+        progress.setAttribute("aria-valuenow", "100");
+        showResults();
+      } else {
+        renderStep();
+      }
+    });
+
+    /* Optional certificate name: textContent only, never sent anywhere. */
+    el("ft-name").addEventListener("input", function (event) {
+      var name = event.target.value.trim();
+      el("ft-cert-name").textContent = name || "A careful defender";
+    });
+
+    el("ft-print-btn").addEventListener("click", function () { window.print(); });
+
+    el("ft-restart-btn").addEventListener("click", function () {
+      session.restart();
+      el("ft-name").value = "";
+      el("ft-cert-name").textContent = "A careful defender";
+      ftResults.hidden = true;
+      ftQuiz.hidden = false;
+      startTimer();
+      renderStep();
+    });
   }
 })();

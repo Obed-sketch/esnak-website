@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  ESNAK — index.html
+  ----------------------------------------------------------------------------
+  This is the ONE page of the Esnak website. A "static" website means the
+  browser simply reads these files — there is no server program behind it.
+  GitHub Pages hosts files like this for free.
+
+  HOW TO READ THIS FILE (for learning):
+    1. The <head> below is setup: title, description, links to CSS/JS.
+    2. The <body> is everything a visitor sees, top to bottom:
+       header/nav -> hero -> pillars -> open source -> learn -> about
+       -> contact -> footer.
+    3. Styling lives in css/style.css, behaviour in js/main.js.
+       Keeping HTML (content), CSS (looks) and JS (behaviour) in separate
+       files is the standard professional structure.
+
+  LAUNCH GATE: Esnak is a preview/brand site for now — "launching soon",
+  no prices, no checkout, no booking. That wording is deliberate.
+  ============================================================================
+-->
+<html lang="en">
+<head>
+  <!-- charset tells the browser how to decode text (UTF-8 = all languages). -->
+  <meta charset="UTF-8">
+
+  <!-- viewport makes the page scale correctly on phones. Without this line,
+       mobile browsers pretend the page is desktop-width and shrink it. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- The title shows in the browser tab and in Google search results. -->
+  <title>Esnak — Cyber, Intelligence and Computing Solutions</title>
+
+  <!-- description is the short summary search engines may show under the title. -->
+  <meta name="description" content="Esnak provides cyber, intelligence and computing solutions — payment-fraud defense, AI security, and software built in El Paso, Texas. Launching soon.">
+
+  <!-- Open Graph tags control how the link looks when shared on social media. -->
+  <meta property="og:title" content="Esnak — Cyber, Intelligence and Computing Solutions">
+  <meta property="og:description" content="Payment-fraud defense, AI security, and software. Built in El Paso, Texas. Launching soon.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/el-paso-sunrise.jpg">
+
+  <!-- A tiny inline SVG favicon (the icon in the browser tab): a gold "e"
+       on dark navy. Data URIs let us skip a separate icon file for now. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' fill='%23e8a33d' text-anchor='middle'%3Ee%3C/text%3E%3C/svg%3E">
+
+  <!-- Our stylesheet. All colours, layout and responsive rules live there. -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ======================================================================
+       HEADER / NAVIGATION
+       Fixed at the top. On phones the links collapse behind a menu button
+       (the button is wired up in js/main.js).
+       ====================================================================== -->
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Main navigation">
+      <!-- Wordmark: text logo. The gold dot is our sunrise accent colour. -->
+      <a class="wordmark" href="#top">esnak<span class="wordmark-dot">.</span></a>
+
+      <!-- Menu button: only visible on small screens (see CSS media query). -->
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Anchor links scroll to sections on this same page (href="#section-name"). -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#pillars">What we do</a></li>
+        <li><a href="#open-source">Open source</a></li>
+        <li><a href="#learn">Learn</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a class="nav-cta" href="#contact">Launching soon</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ====================================================================
+         HERO — the big first screen.
+         The sunrise photo is a CSS background (see .hero in style.css) with
+         a dark gradient overlay so white text stays readable on top of it.
+         ==================================================================== -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <!-- Small pill badge above the headline. -->
+        <p class="badge reveal">● Launching soon — El Paso, Texas</p>
+
+        <h1 class="reveal">Cyber, Intelligence<br>and Computing <span class="accent">Solutions</span></h1>
+
+        <p class="hero-sub reveal">
+          Esnak defends the money movement of the AI era — payment fraud,
+          vendor bank-change scams, deepfake approvals and AI agents that pay —
+          and builds the software and intelligence behind that defense.
+        </p>
+
+        <!-- Buttons scroll to proof, not to a checkout. There is nothing to
+             buy yet; that is the honest preview posture. -->
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary" href="#pillars">Explore the three pillars</a>
+          <a class="btn btn-ghost" href="https://github.com/Obed-sketch/Esnak-Payment-Fraud-Defense-Toolkit" target="_blank" rel="noopener">See our open-source toolkit ↗</a>
+        </div>
+
+        <p class="hero-caption reveal">Sunrise over the Franklin Mountains, El Paso — where Esnak is being built.</p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         THE THREE PILLARS
+         Obed's positioning: "Esnak provides cyber, intelligence and
+         computing solutions." Each card is one pillar. The payment-fraud
+         toolkit is the proof point under Cyber.
+         ==================================================================== -->
+    <section class="section" id="pillars">
+      <div class="container">
+        <p class="eyebrow reveal">What Esnak does</p>
+        <h2 class="reveal">Three pillars, one mission: <span class="accent">trustworthy systems</span></h2>
+        <p class="section-sub reveal">
+          Fraudsters now use AI to impersonate executives, hijack vendor email
+          threads and redirect wire transfers. Esnak answers with security,
+          intelligence and software that work together.
+        </p>
+
+        <!-- .grid is a CSS grid: 3 columns on desktop, 1 on phones. -->
+        <div class="grid grid-3">
+
+          <!-- PILLAR 1 — CYBER -->
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">🛡️</div>
+            <h3>Cyber</h3>
+            <p class="card-tag">Security &amp; payment-fraud defense</p>
+            <ul class="card-list">
+              <li>Vendor bank-change verification — callback to a known number, dual approval, payment freeze</li>
+              <li>Email authentication checks (SPF, DKIM, DMARC) and lookalike-domain detection</li>
+              <li>Invoice-fraud analysis and deepfake-resistant approval policies</li>
+              <li>Prompt-injection defense for AI systems that read untrusted content</li>
+            </ul>
+            <p class="card-proof">Proof in public: our open-source
+              <a href="https://github.com/Obed-sketch/Esnak-Payment-Fraud-Defense-Toolkit" target="_blank" rel="noopener">Payment-Fraud Defense Toolkit</a>.</p>
+          </article>
+
+          <!-- PILLAR 2 — INTELLIGENCE -->
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">🧠</div>
+            <h3>Intelligence</h3>
+            <p class="card-tag">AI, threat &amp; risk intelligence, analytics</p>
+            <ul class="card-list">
+              <li>Guardrails for AI agents that pay — scoped payees, limits, kill switch, tamper-evident audit log</li>
+              <li>Risk quantification with the ALE math: what a fraud scenario costs per year, and what a control is worth</li>
+              <li>Threat-pattern analysis from real cases — CFO wire fraud, thread hijacking, AI voice clones</li>
+              <li>Tabletop exercises that rehearse the attack before it happens</li>
+            </ul>
+            <p class="card-proof">Taught in public on the
+              <a href="https://www.youtube.com/@ObedsCybersecurityChannel" target="_blank" rel="noopener">Obed's Cybersecurity's Channel</a>.</p>
+          </article>
+
+          <!-- PILLAR 3 — COMPUTING -->
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">💻</div>
+            <h3>Computing</h3>
+            <p class="card-tag">Software development &amp; cloud solutions</p>
+            <ul class="card-list">
+              <li>Python security tooling — readable, tested, dependency-light code</li>
+              <li>Cloud architecture on AWS: Lambda, API Gateway, DynamoDB, EventBridge, S3 Object Lock</li>
+              <li>Websites and internal tools for small organizations</li>
+              <li>Where C++ fits: endpoint agents, packet inspection, cryptography</li>
+            </ul>
+            <p class="card-proof">Code in public on
+              <a href="https://github.com/Obed-sketch" target="_blank" rel="noopener">GitHub</a> — including this website.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         OPEN-SOURCE PROOF
+         Instead of claiming clients we don't have yet, we show working code.
+         ==================================================================== -->
+    <section class="section section-alt" id="open-source">
+      <div class="container">
+        <p class="eyebrow reveal">Proof, not promises</p>
+        <h2 class="reveal">Open source: the Payment-Fraud <span class="accent">Defense Toolkit</span></h2>
+        <p class="section-sub reveal">
+          Eight Python modules, standard library only, 24 automated tests —
+          built from real 2026 fraud cases and explained line by line so
+          anyone can learn from it.
+        </p>
+
+        <div class="grid grid-2">
+          <!-- Left: what the modules do -->
+          <div class="card reveal">
+            <h3>Inside the toolkit</h3>
+            <ul class="card-list">
+              <li><strong>email_auth</strong> — SPF / DKIM / DMARC verification</li>
+              <li><strong>lookalike</strong> — typosquat &amp; lookalike-domain detection</li>
+              <li><strong>vendor_verification</strong> — bank-change callback workflow</li>
+              <li><strong>payment_policy</strong> — allow / deny / escalate + code-word defense</li>
+              <li><strong>invoice_analyzer</strong> — fraudulent-invoice signals</li>
+              <li><strong>agent_guardrails</strong> — limits &amp; hash-chained audit log for AI agents</li>
+              <li><strong>ale_calculator</strong> — annualized loss expectancy math</li>
+              <li><strong>tabletop</strong> — five real-case exercises with scoring rubrics</li>
+            </ul>
+          </div>
+
+          <!-- Right: why it matters + link -->
+          <div class="card reveal">
+            <h3>Why we publish it</h3>
+            <p>
+              In late 2026, a New Jersey township wired about $26 million on
+              fraudulent instructions; a family business lost C$36,000 to a
+              hijacked supplier email thread and still owed its supplier.
+              The controls that stop these attacks are known — they are just
+              rarely written down as working code.
+            </p>
+            <p>
+              Esnak writes them down. Read the code, run the tests, learn the
+              defenses. When Esnak launches, this toolkit is the foundation
+              our work stands on.
+            </p>
+            <p><a class="btn btn-primary" href="https://github.com/Obed-sketch/Esnak-Payment-Fraud-Defense-Toolkit" target="_blank" rel="noopener">Read the toolkit on GitHub ↗</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         LEARN WITH US — books + channel (public proof, no selling here;
+         the cards simply link out).
+         ==================================================================== -->
+    <section class="section" id="learn">
+      <div class="container">
+        <p class="eyebrow reveal">Learn with us</p>
+        <h2 class="reveal">Books &amp; lessons from <span class="accent">the founder</span></h2>
+
+        <div class="grid grid-3">
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">📘</div>
+            <h3>AI &amp; Machine Learning Algorithms in Cybersecurity</h3>
+            <p>How modern ML actually works inside security systems — the algorithms behind detection and defense.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">📗</div>
+            <h3>Cybersecurity: Theory, Mathematics, and Engineering</h3>
+            <p>A 760-page deep reference: the theory, the math, and the engineering of building secure systems.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">▶️</div>
+            <h3>Obed's Cybersecurity's Channel</h3>
+            <p>Free video lessons — CISSP domains, the CIA triad in real life, risk management and the ALE math, NIST CSF vs ISO 27001.</p>
+            <p class="card-proof"><a href="https://www.youtube.com/@ObedsCybersecurityChannel" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+          </article>
+        </div>
+
+        <p class="section-note reveal">More about the author:
+          <a href="https://obed-sketch.github.io" target="_blank" rel="noopener">obed-sketch.github.io</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ABOUT — founder and mission only. No rank/uniform imagery.
+         ==================================================================== -->
+    <section class="section section-alt" id="about">
+      <div class="container narrow">
+        <p class="eyebrow reveal">About Esnak</p>
+        <h2 class="reveal">Built in El Paso, <span class="accent">in the open</span></h2>
+        <p class="reveal">
+          Esnak is being founded in El Paso, Texas by <strong>Obed Mireku</strong> —
+          cybersecurity author, educator and software builder. The company is
+          in its preparation phase: the research, the open-source toolkit and
+          the lessons are public today; services open at launch.
+        </p>
+        <p class="reveal">
+          Like the sunrise over the Franklin Mountains, we are building toward
+          first light — carefully, and in the open.
+        </p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CONTACT PLACEHOLDER
+         Honest placeholder: no fake form. A real contact channel opens at
+         launch (planned: chat box relaying to the founder, no phone number
+         published).
+         ==================================================================== -->
+    <section class="section" id="contact">
+      <div class="container narrow center">
+        <p class="eyebrow reveal">Contact</p>
+        <h2 class="reveal">Contact opens <span class="accent">at launch</span></h2>
+        <p class="section-sub reveal">
+          Esnak is not taking clients yet. Until launch, follow the work in
+          public — the toolkit, the books and the channel are all open.
+        </p>
+        <div class="hero-actions center reveal">
+          <a class="btn btn-primary" href="https://github.com/Obed-sketch/Esnak-Payment-Fraud-Defense-Toolkit" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn btn-ghost dark" href="https://www.youtube.com/@ObedsCybersecurityChannel" target="_blank" rel="noopener">YouTube ↗</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       FOOTER — attributions live here.
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="wordmark small">esnak<span class="wordmark-dot">.</span></p>
+      <p>Cyber, Intelligence and Computing Solutions — El Paso, Texas.</p>
+      <p class="footer-note">
+        Preview site. Esnak services open at launch; nothing on this page is
+        an offer of services yet.<br>
+        Hero image: AI-generated sunrise over the Franklin Mountains, created
+        for Esnak. This website's code is public so others can learn from it.
+      </p>
+      <!-- The year is filled in by js/main.js so it never goes stale. -->
+      <p class="footer-note">© <span id="year">2026</span> Esnak. Built with plain HTML, CSS and JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript loads last so the page content appears first.
+       "defer" = download now, run after the HTML is parsed. -->
+  <script src="js/main.js" defer></script>
+</body>
+</html>

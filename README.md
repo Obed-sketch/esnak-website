@@ -234,3 +234,14 @@ photograph later by replacing the file (keep the same filename).
   video example (AV $200,000, EF 60%, ARO 0.25, safeguard $12,000/yr,
   EF after 20%, ARO after 0.10 → SLE $120,000, ALE $30,000/yr, residual
   $4,000/yr, net benefit $14,000/yr). No data leaves the device.
+
+## Training service (added Dec 15, 2026)
+
+`#training` section after the three pillars: cybersecurity & intelligence
+training for organizations — finance-team payment-fraud training, tabletop
+exercises, AI-security awareness, CISSP/Security+ workforce upskilling,
+executive briefings. Formats: on-site El Paso, virtual, half-day/full-day.
+Audiences: municipal/county/school finance + IT teams, SMBs. Proof links:
+books, YouTube channel, toolkit tabletop module, 200-question bank.
+Launching-soon framing: no prices, no booking. Meta description and
+JSON-LD (`description`, `knowsAbout`) updated to include training.

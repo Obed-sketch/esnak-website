@@ -26,7 +26,10 @@ esnak-website/
 ├── js/
 │   └── main.js                 ← behaviour: mobile menu, scroll animation, year
 ├── assets/
-│   └── el-paso-sunrise.jpg     ← hero image (Franklin Mountains sunrise)
+│   ├── el-paso-sunrise.jpg             ← hero image (Franklin Mountains sunrise)
+│   ├── book-ai-ml-cybersecurity.jpg    ← book cover (Publications)
+│   ├── book-cybersecurity-theory.jpg   ← book cover (Publications)
+│   └── book-econometrics.jpg           ← book cover (Publications)
 ├── README.md                   ← this file
 └── .gitignore                  ← files Git should never track
 ```
@@ -42,8 +45,8 @@ The three-layer rule of the web:
 ## Learning guide — read the code in this order
 
 1. **`index.html`** — read top to bottom. Comments explain every section:
-   header/nav → hero → three pillars → open source → public sector →
-   learn → about → contact → footer. Notice how anchor links
+   header/nav → hero → three pillars → open source → research →
+   publications → contact → footer. Notice how anchor links
    (`href="#pillars"`) jump to elements with matching `id` attributes.
 2. **`css/style.css`** — start with the `:root` design tokens (try changing
    `--accent` and reloading). Then see how flexbox lays out the nav, how
@@ -59,15 +62,20 @@ python3 -m http.server 8000
 # then visit http://localhost:8000
 ```
 
-## Public sector section — research & sources
+## Research section — public-sector insights, agenda & sources
 
-The **Public sector** section (`#public-sector` in `index.html`) shares
+The **Research** section (`#public-sector` in `index.html` — the anchor
+name is kept stable so old links keep working) shares
 government-contracting research as education, not a sales pitch: how
 vendor bank-change / invoice fraud hits cities, counties and school
 districts, and which controls stop it (callback verification, dual
 approval, email authentication — the same controls as the open-source
-toolkit modules). It keeps the launching-soon framing: no prices, no
-booking, no client claims.
+toolkit modules). A **Research agenda** block then names the four areas
+Esnak studies in the open: payment-fraud defense, AI-agent payment
+guardrails, prompt-injection defense, and AI compliance for public
+agencies — each linked to public proof (toolkit, books, channel). The
+section keeps the launching-soon framing: no prices, no booking, no
+client claims.
 
 Every number on the page is cited in the section's small-print sources
 list. The sources are:
@@ -92,6 +100,24 @@ list. The sources are:
 Styling for the stat cards and sources list lives in `css/style.css`
 (section 5b) — a good example of `repeat(auto-fit, minmax(...))` grid
 columns that wrap automatically on smaller screens.
+
+## Publications section
+
+The **Publications** section (`#publications` in `index.html`) lists
+Obed Mireku's three books with their covers, one-line descriptions and
+Amazon links, followed by the YouTube channel as video publications:
+
+- *AI & Machine Learning Algorithms in Cybersecurity* —
+  https://www.amazon.com/dp/B0HSTM1VPD
+- *Cybersecurity: Theory, Mathematics, and Engineering* —
+  https://www.amazon.com/dp/B0HVQWG8SD
+- *Applied & Theoretical Econometrics* — https://a.co/d/03yI7Dlb
+- Video lessons: https://www.youtube.com/@ObedsCybersecurityChannel
+
+Cover images in `assets/` are web-optimized copies (480px wide) of the
+Kindle covers, so the page stays fast. In the CSS (section 5c),
+`.book-cover` uses `aspect-ratio: 5 / 8` so all cover boxes match, and
+flexbox pushes each Amazon link to the bottom of its card.
 
 ## How GitHub Pages hosting works
 
@@ -134,5 +160,5 @@ photograph later by replacing the file (keep the same filename).
 ## Links
 
 - Open-source toolkit: https://github.com/Obed-sketch/Esnak-Payment-Fraud-Defense-Toolkit
-- Founder portfolio: https://obed-sketch.github.io
+- Author portfolio: https://obed-sketch.github.io
 - YouTube channel: https://www.youtube.com/@ObedsCybersecurityChannel

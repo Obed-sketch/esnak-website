@@ -10,8 +10,8 @@
   HOW TO READ THIS FILE (for learning):
     1. The <head> below is setup: title, description, links to CSS/JS.
     2. The <body> is everything a visitor sees, top to bottom:
-       header/nav -> hero -> pillars -> open source -> public sector
-       -> learn -> about -> contact -> footer.
+       header/nav -> hero -> pillars -> open source -> research
+       -> publications -> contact -> footer.
     3. Styling lives in css/style.css, behaviour in js/main.js.
        Keeping HTML (content), CSS (looks) and JS (behaviour) in separate
        files is the standard professional structure.
@@ -70,9 +70,8 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="#pillars">What we do</a></li>
         <li><a href="#open-source">Open source</a></li>
-        <li><a href="#public-sector">Public sector</a></li>
-        <li><a href="#learn">Learn</a></li>
-        <li><a href="#about">About</a></li>
+        <li><a href="#public-sector">Research</a></li>
+        <li><a href="#publications">Publications</a></li>
         <li><a class="nav-cta" href="#contact">Launching soon</a></li>
       </ul>
     </nav>
@@ -230,7 +229,7 @@
     </section>
 
     <!-- ====================================================================
-         PUBLIC SECTOR — research insights (educational, not a sales pitch)
+         RESEARCH — public-sector insights (educational, not a sales pitch)
          Every number below is cited in the small-print sources list at the
          bottom of this section. The point is to teach how payment fraud
          hits cities, counties and school districts — and which controls
@@ -238,7 +237,7 @@
          ==================================================================== -->
     <section class="section" id="public-sector">
       <div class="container">
-        <p class="eyebrow reveal">Public sector insights</p>
+        <p class="eyebrow reveal">Research · Public sector insights</p>
         <h2 class="reveal">Why public agencies are <span class="accent">in the crosshairs</span></h2>
         <p class="section-sub reveal">
           Cities, counties and school districts move large public payments —
@@ -345,6 +344,53 @@
           </article>
         </div>
 
+        <!-- RESEARCH AGENDA: the questions Esnak studies in the open.
+             Each area links to public proof — code, books or lessons —
+             rather than to any offer of services. -->
+        <h3 class="agenda-title reveal">Research agenda</h3>
+        <p class="section-sub reveal">
+          Four research areas guide the work published here. Each one is
+          explored through open-source code, books and free lessons, so
+          readers can inspect the methods for themselves.
+        </p>
+        <div class="grid grid-2">
+          <article class="card reveal">
+            <h3>Payment-fraud defense</h3>
+            <p>How vendor impersonation, bank-change requests and fraudulent
+               invoices divert public and private payments — and which
+               verification controls stop the diversion before money moves.</p>
+            <p class="card-proof">Explore the
+              <a href="https://github.com/Obed-sketch/Esnak-Payment-Fraud-Defense-Toolkit" target="_blank" rel="noopener">open-source toolkit</a>.</p>
+          </article>
+
+          <article class="card reveal">
+            <h3>AI-agent payment guardrails</h3>
+            <p>As AI agents begin initiating payments, what limits, approvals,
+               audit trails and kill switches keep automated spending inside
+               human-set boundaries?</p>
+            <p class="card-proof">See the toolkit's
+              <a href="https://github.com/Obed-sketch/Esnak-Payment-Fraud-Defense-Toolkit" target="_blank" rel="noopener">agent_guardrails module</a>.</p>
+          </article>
+
+          <article class="card reveal">
+            <h3>Prompt-injection defense</h3>
+            <p>How untrusted emails, invoices and documents can manipulate AI
+               systems that read them — and how input handling, privilege
+               separation and monitoring reduce that risk.</p>
+            <p class="card-proof">Background reading:
+              <a href="https://www.amazon.com/dp/B0HSTM1VPD" target="_blank" rel="noopener">AI &amp; Machine Learning Algorithms in Cybersecurity</a>.</p>
+          </article>
+
+          <article class="card reveal">
+            <h3>AI compliance for public agencies</h3>
+            <p>How cities, counties and school districts can adopt AI while
+               meeting transparency, procurement, records and security
+               expectations — including inspectable, open-source controls.</p>
+            <p class="card-proof">Lessons and framework comparisons on
+              <a href="https://www.youtube.com/@ObedsCybersecurityChannel" target="_blank" rel="noopener">Obed's Cybersecurity's Channel</a>.</p>
+          </article>
+        </div>
+
         <p class="section-note reveal">
           Esnak is still launching soon — this section is research and
           education, shared in the open like our toolkit. When services
@@ -369,57 +415,57 @@
     </section>
 
     <!-- ====================================================================
-         LEARN WITH US — books + channel (public proof, no selling here;
-         the cards simply link out).
+         PUBLICATIONS — books and video lessons.
+         Book covers are ordinary <img> elements: the src is the image file,
+         and the alt text describes the cover for screen readers and for
+         anyone whose connection cannot load the image.
          ==================================================================== -->
-    <section class="section section-alt" id="learn">
+    <section class="section section-alt" id="publications">
       <div class="container">
-        <p class="eyebrow reveal">Learn with us</p>
-        <h2 class="reveal">Books &amp; lessons from <span class="accent">the founder</span></h2>
+        <p class="eyebrow reveal">Publications</p>
+        <h2 class="reveal">Books &amp; video <span class="accent">lessons</span></h2>
+        <p class="section-sub reveal">
+          Research becomes useful when it is written down clearly. These
+          publications set out the algorithms, mathematics, engineering and
+          quantitative methods behind Esnak's work.
+        </p>
 
         <div class="grid grid-3">
-          <article class="card reveal">
-            <div class="card-icon" aria-hidden="true">📘</div>
+          <article class="card book-card reveal">
+            <img class="book-cover" src="assets/book-ai-ml-cybersecurity.jpg" alt="Cover of AI and Machine Learning Algorithms in Cybersecurity by Obed Mireku" width="480" height="768" loading="lazy">
             <h3>AI &amp; Machine Learning Algorithms in Cybersecurity</h3>
-            <p>How modern ML actually works inside security systems — the algorithms behind detection and defense.</p>
+            <p>How modern machine-learning algorithms work inside security systems — detection, defense and their limits.</p>
+            <p class="card-proof"><a href="https://www.amazon.com/dp/B0HSTM1VPD" target="_blank" rel="noopener">View on Amazon ↗</a></p>
           </article>
 
-          <article class="card reveal">
-            <div class="card-icon" aria-hidden="true">📗</div>
+          <article class="card book-card reveal">
+            <img class="book-cover" src="assets/book-cybersecurity-theory.jpg" alt="Cover of Cybersecurity: Theory, Mathematics, and Engineering by Obed Mireku" width="480" height="768" loading="lazy">
             <h3>Cybersecurity: Theory, Mathematics, and Engineering</h3>
-            <p>A 760-page deep reference: the theory, the math, and the engineering of building secure systems.</p>
+            <p>A deep reference on the theory, mathematics and engineering of building secure systems.</p>
+            <p class="card-proof"><a href="https://www.amazon.com/dp/B0HVQWG8SD" target="_blank" rel="noopener">View on Amazon ↗</a></p>
           </article>
 
-          <article class="card reveal">
-            <div class="card-icon" aria-hidden="true">▶️</div>
-            <h3>Obed's Cybersecurity's Channel</h3>
-            <p>Free video lessons — CISSP domains, the CIA triad in real life, risk management and the ALE math, NIST CSF vs ISO 27001.</p>
-            <p class="card-proof"><a href="https://www.youtube.com/@ObedsCybersecurityChannel" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+          <article class="card book-card reveal">
+            <img class="book-cover" src="assets/book-econometrics.jpg" alt="Cover of Applied and Theoretical Econometrics by Obed Mireku" width="480" height="768" loading="lazy">
+            <h3>Applied &amp; Theoretical Econometrics</h3>
+            <p>Quantitative methods for measuring risk, testing claims and making decisions from data.</p>
+            <p class="card-proof"><a href="https://a.co/d/03yI7Dlb" target="_blank" rel="noopener">View on Amazon ↗</a></p>
           </article>
         </div>
 
-        <p class="section-note reveal">More about the author:
-          <a href="https://obed-sketch.github.io" target="_blank" rel="noopener">obed-sketch.github.io</a>
-        </p>
-      </div>
-    </section>
+        <!-- Video publications sit below the books as one wide card. -->
+        <article class="card video-card reveal">
+          <div class="card-icon" aria-hidden="true">▶️</div>
+          <div>
+            <h3>Video publications: Obed's Cybersecurity's Channel</h3>
+            <p>Free video lessons — CISSP domains, the CIA triad in real life,
+               risk management and the ALE math, and NIST CSF vs ISO 27001.</p>
+            <p class="card-proof"><a href="https://www.youtube.com/@ObedsCybersecurityChannel" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+          </div>
+        </article>
 
-    <!-- ====================================================================
-         ABOUT — founder and mission only. No rank/uniform imagery.
-         ==================================================================== -->
-    <section class="section" id="about">
-      <div class="container narrow">
-        <p class="eyebrow reveal">About Esnak</p>
-        <h2 class="reveal">Built in El Paso, <span class="accent">in the open</span></h2>
-        <p class="reveal">
-          Esnak is being founded in El Paso, Texas by <strong>Obed Mireku</strong> —
-          cybersecurity author, educator and software builder. The company is
-          in its preparation phase: the research, the open-source toolkit and
-          the lessons are public today; services open at launch.
-        </p>
-        <p class="reveal">
-          Like the sunrise over the Franklin Mountains, we are building toward
-          first light — carefully, and in the open.
+        <p class="section-note reveal">Author portfolio:
+          <a href="https://obed-sketch.github.io" target="_blank" rel="noopener">obed-sketch.github.io</a>
         </p>
       </div>
     </section>
@@ -427,10 +473,10 @@
     <!-- ====================================================================
          CONTACT PLACEHOLDER
          Honest placeholder: no fake form. A real contact channel opens at
-         launch (planned: chat box relaying to the founder, no phone number
+         launch (planned: a chat box, with no phone number
          published).
          ==================================================================== -->
-    <section class="section section-alt" id="contact">
+    <section class="section" id="contact">
       <div class="container narrow center">
         <p class="eyebrow reveal">Contact</p>
         <h2 class="reveal">Contact opens <span class="accent">at launch</span></h2>

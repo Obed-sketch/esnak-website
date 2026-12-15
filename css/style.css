@@ -635,3 +635,131 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .ale-results dd { font-weight:700; white-space:nowrap; }
 .ale-net dd { color:var(--accent-2); font-size:1.15rem; }
 @media (max-width:560px){ .expert-card{flex-direction:column;} }
+
+/* --------------------------------------------------------------------------
+   11. FREE INTERACTIVE TRAINING (#free-training)
+   The module is one card whose three screens (start / quiz / results) are
+   shown and hidden by js/main.js JOB 7. Choices are real radio buttons and
+   checkboxes inside labels, so the whole lesson works with a keyboard,
+   touch, or screen reader — no drag-and-drop tricks required.
+   -------------------------------------------------------------------------- */
+.free-training-section { padding-top: 1rem; }
+.training-module { padding: 2.2rem; }
+.training-module:hover { transform: none; } /* a form should not lift away */
+.training-start { margin-top: 1.2rem; cursor: pointer; border: 0; font: inherit; }
+
+/* Topline: step counter left, live score + elapsed timer right. */
+.training-topline {
+  display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem;
+  justify-content: space-between; align-items: baseline;
+  color: var(--muted); font-size: 0.92rem; font-weight: 600;
+}
+.training-score { color: var(--accent-2); }
+.training-timer { font-variant-numeric: tabular-nums; }
+
+/* Progress track + gold fill. JS sets the fill width as a percentage. */
+.training-progress {
+  height: 10px; border-radius: 999px; overflow: hidden;
+  background: var(--bg-alt); border: 1px solid var(--border);
+  margin: 0.7rem 0 1.4rem;
+}
+.training-progress span {
+  display: block; height: 100%; width: 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width 0.35s ease;
+}
+
+/* Scenario box styled like a message the learner just received. */
+.training-scenario {
+  background: var(--bg-alt); border: 1px solid var(--border);
+  border-left: 4px solid var(--accent); border-radius: 12px;
+  padding: 1.1rem 1.25rem; margin: 1rem 0 1.4rem;
+  color: var(--text); white-space: pre-line; font-size: 0.98rem;
+}
+.training-scenario .scenario-from { color: var(--muted); font-size: 0.88rem; }
+
+/* Answer choices: full-width tappable rows. :has() highlights the row whose
+   radio/checkbox is checked — a modern CSS selector, no JS needed. */
+.training-options { border: 0; display: grid; gap: 0.7rem; margin-bottom: 1rem; }
+.training-options legend { font-weight: 700; margin-bottom: 0.8rem; }
+.training-option {
+  display: flex; gap: 0.8rem; align-items: flex-start; cursor: pointer;
+  background: var(--bg-alt); border: 1px solid var(--border);
+  border-radius: 12px; padding: 0.9rem 1rem; color: var(--muted);
+}
+.training-option:hover { border-color: rgba(232,163,61,0.55); color: var(--text); }
+.training-option:has(input:checked) {
+  border-color: var(--accent); color: var(--text);
+  background: rgba(232,163,61,0.10);
+}
+.training-option input { margin-top: 0.3rem; accent-color: var(--accent); flex: none; }
+/* After answering, JS marks the safest row green-gold and a wrong pick red. */
+.training-option.is-correct { border-color: #3fb950; background: rgba(63,185,80,0.10); color: var(--text); }
+.training-option.is-wrong { border-color: #ff9d8a; background: rgba(255,157,138,0.08); }
+.training-option input:disabled { cursor: default; }
+
+/* Feedback panel: gold edge when right, soft red edge when not. */
+.training-feedback {
+  margin-top: 1.4rem; border: 1px solid var(--border);
+  border-left: 4px solid var(--accent); border-radius: 12px;
+  background: var(--bg-alt); padding: 1.2rem 1.25rem;
+}
+.training-feedback.wrong { border-left-color: #ff9d8a; }
+.training-feedback h4 { font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 0.5rem; }
+.training-feedback p { color: var(--muted); margin-bottom: 0.8rem; }
+.training-case { font-size: 0.92rem; font-style: italic; }
+.training-feedback .btn, #ft-form .btn { cursor: pointer; border: 0; font: inherit; }
+
+/* Results + certificate-style completion card. */
+.training-final-score {
+  font-family: var(--font-display); font-size: 2rem; font-weight: 700;
+  color: var(--accent); margin: 0.6rem 0;
+}
+.training-takeaways-title { margin: 1.6rem 0 0.8rem; font-size: 1.15rem; }
+.training-name-field { margin: 1.4rem 0; }
+.training-name-field input {
+  font: inherit; color: var(--text); background: var(--bg-alt);
+  border: 1px solid var(--border); border-radius: 10px;
+  padding: 0.7rem 0.85rem; width: 100%;
+}
+.completion-card {
+  text-align: center; border: 2px solid var(--accent); border-radius: var(--radius);
+  background: linear-gradient(160deg, var(--bg-alt), var(--panel));
+  padding: 2.2rem 1.5rem; margin-bottom: 1.4rem;
+}
+.completion-eyebrow {
+  text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.75rem;
+  font-weight: 700; color: var(--accent); margin-bottom: 0.6rem;
+}
+.completion-card h4 { font-family: var(--font-display); font-size: 1.7rem; margin-bottom: 1rem; }
+.completion-name {
+  font-family: var(--font-display); font-size: 1.45rem; font-weight: 700;
+  color: var(--accent-2); border-bottom: 1px solid var(--border);
+  display: inline-block; padding: 0 1.5rem 0.35rem; margin-bottom: 0.8rem;
+}
+.completion-meta, .completion-note { color: var(--muted); font-size: 0.92rem; margin-top: 0.5rem; }
+.training-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.training-actions .btn { cursor: pointer; font: inherit; }
+
+/* One more nav link than before: tighten spacing so it fits one row. */
+.nav-links { gap: 1.35rem; }
+@media (max-width: 860px) {
+  .nav-links.open { max-height: 500px; }
+  .training-module { padding: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .training-progress span { transition: none; }
+}
+
+/* Printing the completion card: hide the page, show only the certificate.
+   visibility (not display) keeps layout simple; the card is then pinned
+   to the top of the printed page. */
+@media print {
+  body * { visibility: hidden; }
+  #ft-certificate, #ft-certificate * { visibility: visible; }
+  #ft-certificate {
+    position: absolute; inset: 2rem 2rem auto 2rem;
+    background: #fff; color: #14100a;
+  }
+  #ft-certificate .completion-meta, #ft-certificate .completion-note { color: #444; }
+}

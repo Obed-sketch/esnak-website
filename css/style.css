@@ -351,6 +351,26 @@ h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
    -------------------------------------------------------------------------- */
 .agenda-title { margin-top: 3rem; font-size: 1.7rem; }
 
+/* AI assurance five-stage loop: an ordered list styled as cards.
+   list-style: none hides the default numbers because each card shows
+   its own "Stage N" label. auto-fit wraps 5 -> 3 -> 2 -> 1 columns. */
+.loop-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.loop-card { border-top: 3px solid var(--accent); }
+.loop-step {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+}
+
 .book-card { display: flex; flex-direction: column; }
 .book-cover {
   width: 100%;

@@ -284,7 +284,7 @@ h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
 .card-proof { font-size: 0.92rem; border-top: 1px solid var(--border); padding-top: 1rem; }
 
 /* --------------------------------------------------------------------------
-   5b. PUBLIC-SECTOR STAT CARDS & SOURCES
+   5b. RESEARCH STAT CARDS & SOURCES
    auto-fit + minmax = as many columns as fit, each at least 190px wide.
    Five stat cards become 5 -> 3 -> 2 -> 1 columns as the screen narrows,
    with no extra media queries needed. Try resizing the browser to see it.
@@ -342,9 +342,37 @@ h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
   margin-bottom: 0.4rem;
 }
 
-/* About paragraphs get breathing room. */
-#about p { color: var(--muted); margin-bottom: 1.2rem; font-size: 1.05rem; }
-#about strong { color: var(--text); }
+/* --------------------------------------------------------------------------
+   5c. RESEARCH AGENDA & PUBLICATIONS
+   The agenda heading needs space above it because it follows the insight
+   cards. Book covers use aspect-ratio (width : height) so every cover box
+   is the same shape even before the image finishes loading — that stops
+   the page jumping around while images arrive.
+   -------------------------------------------------------------------------- */
+.agenda-title { margin-top: 3rem; font-size: 1.7rem; }
+
+.book-card { display: flex; flex-direction: column; }
+.book-cover {
+  width: 100%;
+  aspect-ratio: 5 / 8;       /* standard book-cover proportions */
+  object-fit: cover;         /* fill the box, cropping only if needed */
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  margin-bottom: 1.25rem;
+  background: var(--bg);
+}
+/* Push each Amazon link to the bottom so the three cards line up. */
+.book-card .card-proof { margin-top: auto; }
+
+/* Wide video-publications card: icon on the left, text on the right.
+   flexbox lays the two children out in a row. */
+.video-card {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  margin-top: 1.5rem;
+}
+.video-card .card-icon { margin-bottom: 0; }
 
 /* --------------------------------------------------------------------------
    6. FOOTER

@@ -439,3 +439,148 @@ html.js-reveal-ready .reveal.visible { opacity: 1; transform: none; }
   .nav-links.open { max-height: 420px; padding: 1rem 1.25rem 1.4rem; }
   .nav-links li { padding: 0.55rem 0; }
 }
+
+/* --------------------------------------------------------------------------
+   9. SKIP LINK, CONTACT FORM & CHAT BUBBLE
+   Added with the contact relay. Colours come from the :root tokens above,
+   so retheming --accent rethemes the chat bubble too.
+   -------------------------------------------------------------------------- */
+
+/* Skip link: hidden off-screen until keyboard focus lands on it. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 2000;
+  background: var(--accent);
+  color: #14100a;
+  font-weight: 700;
+  padding: 0.7rem 1.1rem;
+  border-radius: 0 0 10px 0;
+}
+.skip-link:focus { left: 0; text-decoration: none; }
+
+/* Visible focus rings for keyboard users on every interactive element. */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+/* Contact form layout: two fields side by side on desktop, stacked on
+   phones (the media query at the end of this section). */
+.contact-form { display: grid; gap: 1rem; margin-bottom: 2rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.field { display: grid; gap: 0.35rem; }
+.field label { font-size: 0.92rem; font-weight: 600; }
+.field .optional { color: var(--muted); font-weight: 400; }
+.field input, .field textarea {
+  font: inherit;                 /* inherit = use the page font, not the
+                                    browser's tiny default form font */
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.7rem 0.85rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+.field textarea { resize: vertical; min-height: 6rem; }
+.field input:focus, .field textarea:focus { border-color: var(--accent); }
+
+/* Honeypot: present in the HTML for spam bots, invisible to humans. */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Status line under each form: .ok = gold success, .err = soft red. */
+.form-status { min-height: 1.2em; margin: 0; font-size: 0.95rem; }
+.form-status.ok { color: var(--accent-2); }
+.form-status.err { color: #ff9d8a; }
+.form-note { color: var(--muted); font-size: 0.85rem; margin: 0; }
+.contact-form .btn { justify-self: start; cursor: pointer; }
+.contact-form .btn[disabled], .chat-send[disabled] { opacity: 0.55; cursor: wait; }
+
+/* Floating chat bubble (FAB = floating action button). position:fixed
+   pins it to the screen corner even while the page scrolls. */
+.chat-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--accent);
+  color: #14100a;
+  border: none;
+  border-radius: 999px;
+  padding: 13px 20px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55);
+}
+.chat-fab:hover { filter: brightness(1.08); }
+.chat-fab svg { width: 20px; height: 20px; flex: none; }
+
+/* Chat panel: hidden until js/main.js adds .open. min() picks the smaller
+   of 370px or the screen width minus margins — never overflows phones. */
+.chat-panel {
+  position: fixed;
+  right: 20px;
+  bottom: 86px;
+  z-index: 1001;
+  width: min(370px, calc(100vw - 32px));
+  max-height: min(640px, calc(100dvh - 110px));
+  overflow-y: auto;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+  display: none;
+}
+.chat-panel.open { display: block; }
+.chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-alt);
+  border-radius: 14px 14px 0 0;
+}
+.chat-dot {
+  display: inline-block;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: #3fb950;
+  margin-right: 7px;
+}
+.chat-close {
+  background: none; border: none;
+  color: var(--muted);
+  font-size: 1.35rem; line-height: 1;
+  cursor: pointer; padding: 2px 6px;
+}
+.chat-close:hover { color: var(--text); }
+.chat-body { padding: 18px; display: grid; gap: 1rem; }
+.chat-bubble {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px 12px 12px 4px;
+  padding: 0.85rem 1rem;
+  font-size: 0.95rem;
+}
+.chat-body form { display: grid; gap: 0.85rem; }
+.chat-send { width: 100%; cursor: pointer; }
+
+@media (max-width: 560px) {
+  .form-row { grid-template-columns: 1fr; }
+  .chat-fab { right: 14px; bottom: 14px; padding: 12px 17px; }
+  .chat-panel { right: 14px; bottom: 76px; }
+}
+
+/* Reduced motion: no hover lift on the bubble either. */
+@media (prefers-reduced-motion: reduce) {
+  .chat-fab:hover { filter: none; }
+}

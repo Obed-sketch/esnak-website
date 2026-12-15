@@ -426,6 +426,7 @@ html.js-reveal-ready .reveal.visible { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
   html.js-reveal-ready .reveal { opacity: 1; transform: none; transition: none; }
   .btn:hover, .card:hover, .stat-card:hover { transform: none; }
+  .nav-links, .nav-toggle span { transition: none; }
 }
 
 /* --------------------------------------------------------------------------
@@ -439,25 +440,58 @@ html.js-reveal-ready .reveal.visible { opacity: 1; transform: none; }
   .hero { padding-top: 7rem; }
 
   /* Mobile nav: links become a dropdown panel under the header.
-     It is hidden with max-height:0 and opened by toggling .open in JS. */
+     The panel is capped at the visible screen height (100dvh minus the
+     68px header) and scrolls INTERNALLY, so every link stays reachable
+     no matter how many we add — a fixed max-height used to clip the
+     last items ("Free tool" / "Launching soon") on phones.
+     Open/close slides with transform + opacity (smooth both ways);
+     visibility keeps the closed panel out of tab order and taps. */
   .nav-toggle { display: block; }
+  /* Hamburger becomes an X while open (aria-expanded drives it). */
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
   .nav-links {
     position: absolute;
     top: 68px;
     left: 0;
     right: 0;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 0;
     background: rgba(11, 16, 32, 0.97);
     border-bottom: 1px solid var(--border);
-    padding: 0 1.25rem;
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.3s ease, padding 0.3s ease;
+    padding: 0.5rem 1.25rem calc(1.4rem + env(safe-area-inset-bottom, 0px));
+    max-height: calc(100dvh - 68px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch; /* momentum scroll on iOS */
+    overscroll-behavior: contain;      /* don't scroll the page behind */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+    pointer-events: none;
+    transition: opacity 0.28s ease, transform 0.28s ease,
+                visibility 0s linear 0.28s;
   }
-  .nav-links.open { max-height: 420px; padding: 1rem 1.25rem 1.4rem; }
-  .nav-links li { padding: 0.55rem 0; }
+  .nav-links.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+    transition: opacity 0.28s ease, transform 0.28s ease;
+  }
+  .nav-links li { flex: none; } /* never squash a row to fit */
+  .nav-links a {
+    display: block;             /* full-width tap target */
+    padding: 0.7rem 0;
+  }
+  .nav-links .nav-cta {
+    display: inline-block;
+    margin: 0.4rem 0 0.2rem;
+    padding: 0.5rem 1rem;
+  }
+  /* Lock page scroll while the menu is open (class set in JS). */
+  body.nav-open { overflow: hidden; }
 }
 
 /* --------------------------------------------------------------------------
@@ -741,10 +775,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .training-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
 .training-actions .btn { cursor: pointer; font: inherit; }
 
-/* One more nav link than before: tighten spacing so it fits one row. */
+/* One more nav link than before: tighten spacing so it fits one row.
+   (Mobile panel height/scroll is handled in section 8 — no fixed
+   max-height here; that is what clipped the last links.) */
 .nav-links { gap: 1.35rem; }
 @media (max-width: 860px) {
-  .nav-links.open { max-height: 500px; }
   .training-module { padding: 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {

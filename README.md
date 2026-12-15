@@ -101,10 +101,24 @@ list. The sources are:
    https://www.ycombinator.com/rfs.html
 8. OMB M-16-21 Federal Source Code Policy —
    https://eregs.github.io/assets/pdf/m_16_21.pdf
+9. Singh, M., "How Do You Test an AI System?", Built In (Dec 9, 2026) —
+   https://builtin.com/articles/ai-testing-framework-engineers
+
+An **AI assurance** block closes the Research section: why AI systems
+(same input, different output) defeat traditional pass/fail testing, and
+a five-stage continuous-evaluation loop — ground-truth benchmarking,
+instruction-compliance testing, agent-to-agent evaluation, prompt
+regression testing, continuous production monitoring — tied to Esnak's
+prompt-injection defense, agent payment guardrails and trajectory
+auditing. It paraphrases source 9 and is labelled a practitioner
+framework / expert commentary: the article contains no statistics, so
+it is never presented as empirical research.
 
 Styling for the stat cards and sources list lives in `css/style.css`
 (section 5b) — a good example of `repeat(auto-fit, minmax(...))` grid
-columns that wrap automatically on smaller screens.
+columns that wrap automatically on smaller screens. The five-stage loop
+cards (`.loop-grid`, section 5c) reuse the same wrapping trick on an
+ordered list.
 
 ## Publications section
 

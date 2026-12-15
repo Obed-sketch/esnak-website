@@ -219,3 +219,18 @@ photograph later by replacing the file (keep the same filename).
 - Open-source toolkit: https://github.com/Obed-sketch/Esnak-Payment-Fraud-Defense-Toolkit
 - Author portfolio: https://obed-sketch.github.io
 - YouTube channel: https://www.youtube.com/@ObedsCybersecurityChannel
+
+## Insights hub, Threat Brief newsletter & free ALE tool (Built In-inspired)
+
+- **Insights (#insights):** topic cards (Payment Fraud, AI Security &
+  Assurance, Public Sector, Compliance & Frameworks) with category chips
+  and date/read-time metadata, linking existing videos, toolkit, books
+  and research sections — plus an expert-contributor profile card.
+- **Esnak Threat Brief:** monthly newsletter signup in Insights + footer.
+  Posts to the same relay as the contact form with `source: "newsletter"`;
+  honest "being connected" state until `RELAY_URL` is activated.
+- **Free ALE calculator (#free-tool):** pure in-browser JavaScript
+  mirroring `ale_calculator.py` in the toolkit. Defaults reproduce the
+  video example (AV $200,000, EF 60%, ARO 0.25, safeguard $12,000/yr,
+  EF after 20%, ARO after 0.10 → SLE $120,000, ALE $30,000/yr, residual
+  $4,000/yr, net benefit $14,000/yr). No data leaves the device.

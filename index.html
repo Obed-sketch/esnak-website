@@ -135,6 +135,8 @@
         <li><a href="#open-source">Open source</a></li>
         <li><a href="#public-sector">Research</a></li>
         <li><a href="#publications">Publications</a></li>
+        <li><a href="#insights">Insights</a></li>
+        <li><a href="#free-tool">Free tool</a></li>
         <li><a class="nav-cta" href="#contact">Launching soon</a></li>
       </ul>
     </nav>
@@ -606,6 +608,118 @@
       </div>
     </section>
 
+
+    <!-- ====================================================================
+         INSIGHTS HUB — topic cards (Built In-inspired): expert content
+         organised by topic, each card linking proof that already exists
+         (videos, toolkit, books). Metadata = date + read/watch time.
+         ==================================================================== -->
+    <section class="section" id="insights">
+      <div class="container">
+        <p class="eyebrow reveal">Insights</p>
+        <h2 class="reveal">Learn by <span class="accent">topic</span></h2>
+        <p class="section-sub reveal">Research, lessons and open-source code, grouped the way finance and IT leaders actually search for answers.</p>
+        <div class="grid grid-2">
+          <article class="card reveal">
+            <p class="chip">Payment Fraud</p>
+            <h3>Vendor bank-change scams, stopped by callback</h3>
+            <p>How invoice and bank-detail fraud works — and the verification controls that break the attack.</p>
+            <p class="card-meta">Dec 2026 · 19 min watch</p>
+            <p class="card-proof"><a href="https://youtu.be/YfQR0X2w714" target="_blank" rel="noopener">Risk &amp; ALE Math video ↗</a> · <a href="https://github.com/Obed-sketch/Esnak-Payment-Fraud-Defense-Toolkit" target="_blank" rel="noopener">Toolkit ↗</a></p>
+          </article>
+          <article class="card reveal">
+            <p class="chip">AI Security &amp; Assurance</p>
+            <h3>Testing AI systems that never answer twice the same way</h3>
+            <p>Prompt injection, agent guardrails and the five-stage evaluation loop for trustworthy AI.</p>
+            <p class="card-meta">Dec 2026 · 8 min read</p>
+            <p class="card-proof"><a href="#public-sector">AI assurance research ↓</a> · <a href="#publications">Books ↓</a></p>
+          </article>
+          <article class="card reveal">
+            <p class="chip">Public Sector</p>
+            <h3>Why cities, counties and school districts are targeted</h3>
+            <p>Texas cases, the $100k procurement threshold, and controls public finance teams can adopt now.</p>
+            <p class="card-meta">Dec 2026 · 10 min read</p>
+            <p class="card-proof"><a href="#public-sector">Public-sector research ↓</a></p>
+          </article>
+          <article class="card reveal">
+            <p class="chip">Compliance &amp; Frameworks</p>
+            <h3>NIST CSF vs ISO 27001 — and the CIA triad in real life</h3>
+            <p>Choosing a framework, mapping controls, and pricing residual risk with honest math.</p>
+            <p class="card-meta">Dec 2026 · 21 min watch</p>
+            <p class="card-proof"><a href="https://youtu.be/AbOoGDgZpSs" target="_blank" rel="noopener">NIST vs ISO ↗</a> · <a href="https://youtu.be/9Pj1Y5JgI_k" target="_blank" rel="noopener">CIA Triad ↗</a></p>
+          </article>
+        </div>
+
+        <!-- Expert profile card: practitioner credibility in one glance. -->
+        <article class="card expert-card reveal">
+          <div class="expert-avatar" aria-hidden="true">OM</div>
+          <div>
+            <p class="chip">Expert contributor</p>
+            <h3>Obed Mireku</h3>
+            <p>Author of three books on cybersecurity and econometrics, creator of Obed's Cybersecurity's Channel, and builder of the open-source Esnak Payment-Fraud Defense Toolkit.</p>
+            <p class="card-meta">Cybersecurity · AI · Finance &amp; analytics</p>
+            <p class="card-proof"><a href="#publications">Publications ↓</a> · <a href="https://www.youtube.com/@ObedsCybersecurityChannel" target="_blank" rel="noopener">Channel ↗</a> · <a href="https://github.com/Obed-sketch" target="_blank" rel="noopener">GitHub ↗</a></p>
+          </div>
+        </article>
+
+        <!-- Newsletter signup (same relay pattern as contact; honest until live). -->
+        <div class="card newsletter-card reveal">
+          <h3>Esnak Threat Brief</h3>
+          <p>One monthly brief on payment fraud and AI security for finance and IT leaders. No spam, no selling your address — unsubscribe any time.</p>
+          <form class="newsletter-form" data-newsletter novalidate>
+            <label class="sr-only" for="nl-email-insights">Email address</label>
+            <input id="nl-email-insights" name="email" type="email" autocomplete="email" placeholder="you@organization.org" required maxlength="200">
+            <div class="hp" aria-hidden="true"><label>Leave empty<input name="_honey" type="text" tabindex="-1" autocomplete="off"></label></div>
+            <button class="btn btn-primary" type="submit">Subscribe</button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FREE TOOL — ALE calculator, pure JavaScript in the browser.
+         Same math as ale_calculator.py in the toolkit. No data leaves
+         the visitor's device.
+         ==================================================================== -->
+    <section class="section section-alt" id="free-tool">
+      <div class="container">
+        <p class="eyebrow reveal">Free tool</p>
+        <h2 class="reveal">What would one payment-fraud incident <span class="accent">cost you?</span></h2>
+        <p class="section-sub reveal">Price the risk with ALE math — the same worked example as our Risk Management video. Try your own numbers; everything calculates on your device.</p>
+        <div class="grid grid-2 ale-wrap">
+          <form class="card ale-form reveal" id="ale-form" novalidate>
+            <div class="field"><label for="ale-av">Asset value ($) — what the incident puts at risk</label>
+              <input id="ale-av" type="number" min="0" step="any" value="200000"></div>
+            <div class="field"><label for="ale-ef">Exposure factor (%) — share lost in one incident</label>
+              <input id="ale-ef" type="number" min="0" max="100" step="any" value="60"></div>
+            <div class="field"><label for="ale-aro">Annual rate of occurrence — incidents per year (0.25 = once in 4 years)</label>
+              <input id="ale-aro" type="number" min="0" step="any" value="0.25"></div>
+            <div class="field"><label for="ale-cost">Safeguard cost ($/year) — e.g. verification process + training</label>
+              <input id="ale-cost" type="number" min="0" step="any" value="12000"></div>
+            <div class="field"><label for="ale-ef2">Exposure factor after safeguard (%)</label>
+              <input id="ale-ef2" type="number" min="0" max="100" step="any" value="20"></div>
+            <div class="field"><label for="ale-aro2">Rate of occurrence after safeguard</label>
+              <input id="ale-aro2" type="number" min="0" step="any" value="0.10"></div>
+            <p class="form-status" id="ale-status" role="status" aria-live="polite"></p>
+          </form>
+          <div class="card ale-results reveal" aria-live="polite">
+            <h3>Your numbers</h3>
+            <dl>
+              <div><dt>Single loss expectancy (SLE)</dt><dd id="out-sle">—</dd></div>
+              <div><dt>Annualized loss expectancy (ALE) before</dt><dd id="out-ale">—</dd></div>
+              <div><dt>SLE after safeguard</dt><dd id="out-sle2">—</dd></div>
+              <div><dt>ALE after = residual risk</dt><dd id="out-ale2">—</dd></div>
+              <div><dt>Risk removed per year</dt><dd id="out-removed">—</dd></div>
+              <div class="ale-net"><dt>Net benefit per year</dt><dd id="out-net">—</dd></div>
+            </dl>
+            <p class="form-note">SLE = asset value × exposure factor. ALE = SLE × rate of occurrence. Net benefit = risk removed − safeguard cost. Positive means the safeguard pays for itself.</p>
+            <p class="card-proof"><a href="https://github.com/Obed-sketch/Esnak-Payment-Fraud-Defense-Toolkit" target="_blank" rel="noopener">Open-source ale_calculator.py ↗</a> · <a href="https://youtu.be/YfQR0X2w714" target="_blank" rel="noopener">Watch the worked example ↗</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ====================================================================
          CONTACT — message form + chat bubble (bottom-right)
          Messages POST to a relay (a free Cloudflare Worker) that forwards
@@ -675,6 +789,15 @@
         Hero image: AI-generated sunrise over the Franklin Mountains, created
         for Esnak. This website's code is public so others can learn from it.
       </p>
+      <form class="newsletter-form footer-newsletter" data-newsletter novalidate>
+        <label for="nl-email-footer">Esnak Threat Brief — monthly, no spam</label>
+        <div class="newsletter-row">
+          <input id="nl-email-footer" name="email" type="email" autocomplete="email" placeholder="you@organization.org" required maxlength="200">
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Leave empty<input name="_honey" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
       <!-- The year is filled in by js/main.js so it never goes stale. -->
       <p class="footer-note">© <span id="year">2026</span> Esnak. Built with plain HTML, CSS and JavaScript.</p>
     </div>

@@ -10,8 +10,9 @@
   HOW TO READ THIS FILE (for learning):
     1. The <head> below is setup: title, description, links to CSS/JS.
     2. The <body> is everything a visitor sees, top to bottom:
-       header/nav -> hero -> pillars -> open source -> research
-       -> publications -> contact -> footer.
+       header/nav -> hero -> pillars -> training -> free training
+       -> open source -> research -> publications -> insights
+       -> free tool -> contact -> footer.
     3. Styling lives in css/style.css, behaviour in js/main.js.
        Keeping HTML (content), CSS (looks) and JS (behaviour) in separate
        files is the standard professional structure.
@@ -135,6 +136,7 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="#pillars">What we do</a></li>
         <li><a href="#training">Training</a></li>
+        <li><a href="#free-training">Free training</a></li>
         <li><a href="#open-source">Open source</a></li>
         <li><a href="#public-sector">Research</a></li>
         <li><a href="#publications">Publications</a></li>
@@ -317,7 +319,130 @@
           </div>
         </div>
 
-        <p class="section-note reveal">Training opens with Esnak's launch — this preview describes the curriculum while engagements are still being prepared.</p>
+        <p class="section-note reveal">Training opens with Esnak's launch — this preview describes the curriculum while engagements are still being prepared. Want a taste now? Try the <a href="#free-training">free 10-minute interactive lesson ↓</a></p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FREE TRAINING — interactive phishing & information-privacy lesson.
+         Input -> output learning: the visitor answers a scenario, the page
+         immediately explains the safest choice, then moves to the next step.
+         All questions, scoring and the completion card run in js/main.js
+         (JOB 7) on the visitor's device. No answers or names are sent
+         anywhere — there is no backend behind this module.
+         ==================================================================== -->
+    <section class="section free-training-section" id="free-training">
+      <div class="container narrow">
+        <p class="eyebrow reveal">Free training · About 10 minutes</p>
+        <h2 class="reveal">Phishing &amp; information privacy: <span class="accent">try it yourself</span></h2>
+        <p class="section-sub reveal">
+          A hands-on taste of Esnak training for finance, IT and public-sector
+          teams. Read each scenario, make a decision, and get instant feedback
+          on what a fraudster is counting on — and the habit that stops them.
+          Ten steps, scored as you go, entirely on your device.
+        </p>
+
+        <div class="card training-module reveal" id="training-module">
+          <!-- Start screen: JavaScript swaps this for the questions. -->
+          <div id="ft-start">
+            <p class="chip">Interactive lesson</p>
+            <h3>Can you spot the trap before money or data moves?</h3>
+            <ul class="card-list">
+              <li>Spot phishing emails and vendor bank-change scams</li>
+              <li>Choose safer password, MFA and approval habits</li>
+              <li>Protect resident, student and employee information</li>
+              <li>Respond to a deepfake voice asking for an urgent wire</li>
+            </ul>
+            <p class="form-note">No account, no email address and no personal data required. Your answers never leave this browser tab.</p>
+            <button class="btn btn-primary training-start" id="ft-start-btn" type="button">Start free training</button>
+          </div>
+
+          <!-- Question screen: filled in by js/main.js from its step data. -->
+          <div id="ft-quiz" hidden>
+            <div class="training-topline">
+              <p class="training-step-count" id="ft-step-count">Step 1 of 10</p>
+              <p class="training-score" id="ft-score" aria-live="polite">Score: 0</p>
+              <p class="training-timer" id="ft-timer" aria-label="Elapsed time">0:00</p>
+            </div>
+            <!-- role=progressbar lets screen readers announce completion. -->
+            <div class="training-progress" role="progressbar" aria-label="Training progress"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ft-progress">
+              <span id="ft-progress-bar"></span>
+            </div>
+
+            <p class="chip" id="ft-category">Phishing</p>
+            <h3 id="ft-title" tabindex="-1"></h3>
+            <div class="training-scenario" id="ft-scenario"></div>
+
+            <!-- fieldset/legend group the choices for assistive technology.
+                 JS builds radio buttons (one answer) or checkboxes
+                 (select-all-that-apply) depending on the step. -->
+            <form id="ft-form" novalidate>
+              <fieldset class="training-options">
+                <legend id="ft-question"></legend>
+                <div id="ft-options"></div>
+              </fieldset>
+              <p class="form-status" id="ft-status" role="status" aria-live="polite"></p>
+              <button class="btn btn-primary" id="ft-check-btn" type="submit">Check my answer</button>
+            </form>
+
+            <!-- Immediate output: correct/incorrect, why, and the real-world
+                 lesson. Hidden until the visitor answers. -->
+            <div class="training-feedback" id="ft-feedback" hidden aria-live="polite">
+              <h4 id="ft-feedback-title"></h4>
+              <p id="ft-feedback-body"></p>
+              <p class="training-case" id="ft-feedback-case"></p>
+              <button class="btn btn-primary" id="ft-next-btn" type="button">Next step</button>
+            </div>
+          </div>
+
+          <!-- Results screen: score, grade, takeaways, completion card. -->
+          <div id="ft-results" hidden>
+            <p class="chip">Training complete</p>
+            <h3 id="ft-result-title" tabindex="-1"></h3>
+            <p class="training-final-score" id="ft-final-score"></p>
+            <p id="ft-result-message"></p>
+
+            <h4 class="training-takeaways-title">Five habits to take back to work</h4>
+            <ul class="card-list">
+              <li><strong>Slow down for money and data.</strong> Urgency is the fraudster's favourite tool.</li>
+              <li><strong>Verify outside the message.</strong> Call a known number — never one supplied in the suspicious email.</li>
+              <li><strong>Use unique passwords and strong MFA.</strong> Never approve a sign-in push you did not start.</li>
+              <li><strong>Share the minimum.</strong> Send only the fields, files and people the task truly needs.</li>
+              <li><strong>Report fast.</strong> A reported phish protects the next person, even if you clicked.</li>
+            </ul>
+
+            <!-- Optional name only personalises the card below, in-browser.
+                 It is not submitted, stored or sent to Esnak. -->
+            <div class="field training-name-field">
+              <label for="ft-name">Name for your completion card <span class="optional">(optional, stays on this device)</span></label>
+              <input id="ft-name" type="text" autocomplete="name" maxlength="80" placeholder="Your name">
+            </div>
+
+            <div class="completion-card" id="ft-certificate">
+              <p class="completion-eyebrow">Esnak free training</p>
+              <h4>Certificate of Completion</h4>
+              <p class="completion-name" id="ft-cert-name">A careful defender</p>
+              <p>completed <strong>Phishing &amp; Information Privacy</strong></p>
+              <p class="completion-meta" id="ft-cert-meta"></p>
+              <p class="completion-note">Cyber · Intelligence · Computing Solutions</p>
+            </div>
+
+            <div class="training-actions">
+              <button class="btn btn-primary" id="ft-print-btn" type="button">Save / print card</button>
+              <button class="btn btn-ghost dark" id="ft-restart-btn" type="button">Restart training</button>
+            </div>
+            <p class="section-note">
+              Enjoyed the taste? Full Esnak training for your organization —
+              finance-team clinics, tabletop exercises and AI-security
+              awareness — opens at launch. <a href="#training">See training services ↑</a>
+            </p>
+          </div>
+
+          <noscript>
+            <p class="form-status err">This interactive lesson needs JavaScript. The training topics above and the research section below still cover the key ideas.</p>
+          </noscript>
+        </div>
       </div>
     </section>
 

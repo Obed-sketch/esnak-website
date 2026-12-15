@@ -245,3 +245,33 @@ Audiences: municipal/county/school finance + IT teams, SMBs. Proof links:
 books, YouTube channel, toolkit tabletop module, 200-question bank.
 Launching-soon framing: no prices, no booking. Meta description and
 JSON-LD (`description`, `knowsAbout`) updated to include training.
+
+## Free interactive training — Phishing & Information Privacy (added Dec 15, 2026)
+
+`#free-training` section after Training services: a free ~10-minute
+interactive micro-lesson so customers can feel what Esnak training is
+like before launch. Input → output design: the learner reads a scenario,
+chooses an action, and immediately gets feedback (safest choice or not,
+why, and a real-case tie-in) before the next step.
+
+- **10 steps:** spot-the-phish emails (including a select-all red-flags
+  step), vendor bank-change decision, invoice attachment, passwords/MFA,
+  MFA-fatigue pushes, information-privacy scenarios (data minimization,
+  public-records/social exposure for government staff), deepfake voice /
+  code-word scenario, and a final combined scenario.
+- **Module UI:** progress bar, step counter, live score, elapsed timer,
+  instant feedback with safest answers highlighted, final score + grade
+  (Fraud Spotter / Careful Defender / Getting Safer / Keep Practising),
+  five takeaway habits, restart button, and a certificate-style
+  completion card (optional name, save/print via print CSS).
+- **Privacy by design:** pure JavaScript in `js/main.js` JOB 7 — no
+  backend, no `fetch`, no account. Answers and the optional certificate
+  name exist only in the browser tab's memory and are never sent or
+  stored. Question data is a commented array (`TRAINING_STEPS`); add a
+  lesson by copying one step object.
+- **Testable logic:** scoring (`trainingIsCorrect`, exact-set for
+  multi-select), grades (`trainingGrade`) and session navigation
+  (`createTrainingSession`) are pure functions exposed as
+  `window.EsnakFreeTraining` for Node harness tests.
+- Launching-soon framing: the lesson is a taste; full organizational
+  training opens at launch. No prices, no booking.

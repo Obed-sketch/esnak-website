@@ -42,9 +42,9 @@ The three-layer rule of the web:
 ## Learning guide — read the code in this order
 
 1. **`index.html`** — read top to bottom. Comments explain every section:
-   header/nav → hero → three pillars → open source → learn → about →
-   contact → footer. Notice how anchor links (`href="#pillars"`) jump to
-   elements with matching `id` attributes.
+   header/nav → hero → three pillars → open source → public sector →
+   learn → about → contact → footer. Notice how anchor links
+   (`href="#pillars"`) jump to elements with matching `id` attributes.
 2. **`css/style.css`** — start with the `:root` design tokens (try changing
    `--accent` and reloading). Then see how flexbox lays out the nav, how
    CSS grid makes the card columns, and how the `@media` query at the
@@ -58,6 +58,40 @@ The three-layer rule of the web:
 python3 -m http.server 8000
 # then visit http://localhost:8000
 ```
+
+## Public sector section — research & sources
+
+The **Public sector** section (`#public-sector` in `index.html`) shares
+government-contracting research as education, not a sales pitch: how
+vendor bank-change / invoice fraud hits cities, counties and school
+districts, and which controls stop it (callback verification, dual
+approval, email authentication — the same controls as the open-source
+toolkit modules). It keeps the launching-soon framing: no prices, no
+booking, no client claims.
+
+Every number on the page is cited in the section's small-print sources
+list. The sources are:
+
+1. FBI IC3 2025 BEC losses ($3.047B) via CyberReviewed —
+   https://cyberreviewed.com/research/business-email-compromise-statistics-2026/
+2. 2026 AFP Payments Fraud and Control Survey (76%) via U.S. Bank —
+   https://www.usbank.com/corporate-and-commercial-banking/insights/risk/mitigation/battling-payments-fraud.html
+3. Manor ISD $2.3M loss (Trend Micro) —
+   https://www.trendaisecurity.com/en/resources-insights/trendai-security-blog/texas-school-district-loses-2-3-million-to-phishing-scam-bec
+4. Crowley ISD ~$2M loss (U.S. Attorney, N.D. Texas / DOJ) —
+   https://www.justice.gov/usao-ndtx/pr/man-indicted-after-phishing-email-duped-crowley-isd-out-2-million
+5. San Felipe Del Rio CISD >$2M loss (Education Week Market Brief) —
+   https://marketbrief.edweek.org/regulation-policy/texas-district-bilked-for-2-million-in-email-scheme-feds-say/2020/09
+6. Texas SB 1173 ($100k procurement threshold, 2025) —
+   https://capitol.texas.gov/tlodocs/89R/billtext/html/SB01173F.htm
+7. Y Combinator Requests for Startups, "AI for City Hall" —
+   https://www.ycombinator.com/rfs.html
+8. OMB M-16-21 Federal Source Code Policy —
+   https://eregs.github.io/assets/pdf/m_16_21.pdf
+
+Styling for the stat cards and sources list lives in `css/style.css`
+(section 5b) — a good example of `repeat(auto-fit, minmax(...))` grid
+columns that wrap automatically on smaller screens.
 
 ## How GitHub Pages hosting works
 

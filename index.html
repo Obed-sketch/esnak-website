@@ -10,8 +10,8 @@
   HOW TO READ THIS FILE (for learning):
     1. The <head> below is setup: title, description, links to CSS/JS.
     2. The <body> is everything a visitor sees, top to bottom:
-       header/nav -> hero -> pillars -> open source -> learn -> about
-       -> contact -> footer.
+       header/nav -> hero -> pillars -> open source -> public sector
+       -> learn -> about -> contact -> footer.
     3. Styling lives in css/style.css, behaviour in js/main.js.
        Keeping HTML (content), CSS (looks) and JS (behaviour) in separate
        files is the standard professional structure.
@@ -70,6 +70,7 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="#pillars">What we do</a></li>
         <li><a href="#open-source">Open source</a></li>
+        <li><a href="#public-sector">Public sector</a></li>
         <li><a href="#learn">Learn</a></li>
         <li><a href="#about">About</a></li>
         <li><a class="nav-cta" href="#contact">Launching soon</a></li>
@@ -85,7 +86,7 @@
          a dark gradient overlay so white text stays readable on top of it.
          ==================================================================== -->
     <section class="hero">
-<img	class="hero-bg"	src="assets/el-paso-sunrise.jpg"	alt="Sunrise	over	the	Franklin	Mountains	in	El	Paso,	Texas">
+      <img class="hero-bg" src="assets/el-paso-sunrise.jpg" alt="Sunrise over the Franklin Mountains in El Paso, Texas">
       <div class="container hero-inner">
         <!-- Small pill badge above the headline. -->
         <p class="badge reveal">● Launching soon — El Paso, Texas</p>
@@ -229,10 +230,149 @@
     </section>
 
     <!-- ====================================================================
+         PUBLIC SECTOR — research insights (educational, not a sales pitch)
+         Every number below is cited in the small-print sources list at the
+         bottom of this section. The point is to teach how payment fraud
+         hits cities, counties and school districts — and which controls
+         stop it — while Esnak is still in its launching-soon phase.
+         ==================================================================== -->
+    <section class="section" id="public-sector">
+      <div class="container">
+        <p class="eyebrow reveal">Public sector insights</p>
+        <h2 class="reveal">Why public agencies are <span class="accent">in the crosshairs</span></h2>
+        <p class="section-sub reveal">
+          Cities, counties and school districts move large public payments —
+          construction, bond and vendor payments — often with small finance
+          teams. That combination makes accounts-payable diversion one of
+          the most expensive frauds in the public sector.
+        </p>
+
+        <!-- Stat cards: one big number, one plain-English label, one source.
+             .stat-grid (in style.css) wraps them neatly on any screen size. -->
+        <div class="stat-grid">
+          <article class="stat-card reveal">
+            <p class="stat-number">$3.047B</p>
+            <p class="stat-label">Business email compromise losses reported to FBI IC3 in 2025 (24,768 complaints)</p>
+            <p class="stat-source">Source: FBI IC3 via CyberReviewed [1]</p>
+          </article>
+
+          <article class="stat-card reveal">
+            <p class="stat-number">76%</p>
+            <p class="stat-label">of U.S. organizations experienced attempted or actual payments fraud in 2025</p>
+            <p class="stat-source">Source: AFP Payments Fraud survey via U.S. Bank [2]</p>
+          </article>
+
+          <article class="stat-card reveal">
+            <p class="stat-number">$2.3M</p>
+            <p class="stat-label">lost by Manor ISD (Texas, 2019) after a known vendor's payment details were altered</p>
+            <p class="stat-source">Source: Trend Micro [3]</p>
+          </article>
+
+          <article class="stat-card reveal">
+            <p class="stat-number">~$2M</p>
+            <p class="stat-label">wired by Crowley ISD (Texas, 2018) after a false "updated banking info" email</p>
+            <p class="stat-source">Source: U.S. Attorney, N.D. Texas [4]</p>
+          </article>
+
+          <article class="stat-card reveal">
+            <p class="stat-number">&gt;$2M</p>
+            <p class="stat-label">in debt-service payments diverted from San Felipe Del Rio CISD (Texas, 2020) by bank impersonation</p>
+            <p class="stat-source">Source: Education Week Market Brief [5]</p>
+          </article>
+        </div>
+
+        <!-- Two-card explainer: the attack, then the controls. -->
+        <div class="grid grid-2">
+          <div class="card reveal">
+            <h3>How the attack works</h3>
+            <p>
+              A fraudster impersonates a trusted vendor — or hijacks a real
+              email thread — and sends new bank details or a convincing
+              invoice just before a large payment is due. The payment goes
+              to the fraudster's account, and by the time anyone notices,
+              the money has usually moved on.
+            </p>
+            <p>
+              Public agencies are attractive targets because construction
+              and bond payments are large, predictable and time-sensitive —
+              exactly the payments nobody wants to delay.
+            </p>
+          </div>
+
+          <div class="card reveal">
+            <h3>Controls that stop it</h3>
+            <ul class="card-list">
+              <li><strong>Callback verification</strong> — confirm any bank change by phoning a previously known number, never the number in the email (<em>vendor_verification</em> module)</li>
+              <li><strong>Dual approval</strong> — two people must approve vendor-master changes and large payments (<em>payment_policy</em> module)</li>
+              <li><strong>Email authentication</strong> — SPF, DKIM and DMARC checks plus lookalike-domain detection catch impersonation early (<em>email_auth</em> + <em>lookalike</em> modules)</li>
+              <li><strong>Rehearsal</strong> — tabletop exercises train finance teams before a real attempt (<em>tabletop</em> module)</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Three research insights: Texas governance, the YC signal, and
+             why open-source checks suit public agencies. -->
+        <div class="grid grid-3 insight-grid">
+          <article class="card reveal">
+            <h3>Texas governance note</h3>
+            <p>
+              Texas SB 1173 raised the competitive-procurement threshold for
+              cities, counties and school districts from $50,000 to
+              $100,000 (effective September 1, 2025). Below that line does
+              not mean no process — quotes and local policy still apply —
+              but smaller control improvements can now move faster. [6]
+            </p>
+          </article>
+
+          <article class="card reveal">
+            <h3>The YC signal</h3>
+            <p>
+              Government AI is a named Y Combinator focus area: its Winter
+              2027 Requests for Startups includes "AI for City Hall" —
+              permits, licensing, inspections and public records. [7]
+            </p>
+          </article>
+
+          <article class="card reveal">
+            <h3>Inspectable by design</h3>
+            <p>
+              Federal source-code policy (OMB M-16-21) asks agencies to
+              consider open source on a level playing field and favour
+              reuse over rebuilding. Esnak's checks are open source for the
+              same reason: agencies can inspect exactly what the code does
+              before trusting it. [8]
+            </p>
+          </article>
+        </div>
+
+        <p class="section-note reveal">
+          Esnak is still launching soon — this section is research and
+          education, shared in the open like our toolkit. When services
+          open, public-sector payment-fraud defense is a core focus.
+        </p>
+
+        <!-- Small-print citations: every claim above traces to a source. -->
+        <div class="sources reveal">
+          <p class="sources-title">Sources</p>
+          <ol class="sources-list">
+            <li>FBI IC3 2025 BEC figures via CyberReviewed, "Business Email Compromise Statistics 2026" — <a href="https://cyberreviewed.com/research/business-email-compromise-statistics-2026/" target="_blank" rel="noopener">cyberreviewed.com</a></li>
+            <li>2026 AFP Payments Fraud and Control Survey via U.S. Bank — <a href="https://www.usbank.com/corporate-and-commercial-banking/insights/risk/mitigation/battling-payments-fraud.html" target="_blank" rel="noopener">usbank.com</a></li>
+            <li>Trend Micro, "Texas School District Loses $2.3 Million to Phishing Scam, BEC" (Manor ISD) — <a href="https://www.trendaisecurity.com/en/resources-insights/trendai-security-blog/texas-school-district-loses-2-3-million-to-phishing-scam-bec" target="_blank" rel="noopener">trendaisecurity.com</a></li>
+            <li>U.S. Attorney's Office, Northern District of Texas, Crowley ISD indictment release (DOJ) — <a href="https://www.justice.gov/usao-ndtx/pr/man-indicted-after-phishing-email-duped-crowley-isd-out-2-million" target="_blank" rel="noopener">justice.gov</a></li>
+            <li>Education Week Market Brief, "Texas District Bilked for $2 Million in Email Scheme" (San Felipe Del Rio CISD, 2020) — <a href="https://marketbrief.edweek.org/regulation-policy/texas-district-bilked-for-2-million-in-email-scheme-feds-say/2020/09" target="_blank" rel="noopener">marketbrief.edweek.org</a></li>
+            <li>Texas Legislature, SB 1173 enrolled text (2025) — <a href="https://capitol.texas.gov/tlodocs/89R/billtext/html/SB01173F.htm" target="_blank" rel="noopener">capitol.texas.gov</a></li>
+            <li>Y Combinator, Requests for Startups (Winter 2027), "AI for City Hall" — <a href="https://www.ycombinator.com/rfs.html" target="_blank" rel="noopener">ycombinator.com/rfs</a></li>
+            <li>OMB Memorandum M-16-21, Federal Source Code Policy (2016) — <a href="https://eregs.github.io/assets/pdf/m_16_21.pdf" target="_blank" rel="noopener">eregs.github.io (PDF)</a></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
          LEARN WITH US — books + channel (public proof, no selling here;
          the cards simply link out).
          ==================================================================== -->
-    <section class="section" id="learn">
+    <section class="section section-alt" id="learn">
       <div class="container">
         <p class="eyebrow reveal">Learn with us</p>
         <h2 class="reveal">Books &amp; lessons from <span class="accent">the founder</span></h2>
@@ -267,7 +407,7 @@
     <!-- ====================================================================
          ABOUT — founder and mission only. No rank/uniform imagery.
          ==================================================================== -->
-    <section class="section section-alt" id="about">
+    <section class="section" id="about">
       <div class="container narrow">
         <p class="eyebrow reveal">About Esnak</p>
         <h2 class="reveal">Built in El Paso, <span class="accent">in the open</span></h2>
@@ -290,7 +430,7 @@
          launch (planned: chat box relaying to the founder, no phone number
          published).
          ==================================================================== -->
-    <section class="section" id="contact">
+    <section class="section section-alt" id="contact">
       <div class="container narrow center">
         <p class="eyebrow reveal">Contact</p>
         <h2 class="reveal">Contact opens <span class="accent">at launch</span></h2>

@@ -35,11 +35,70 @@
   <!-- description is the short summary search engines may show under the title. -->
   <meta name="description" content="Esnak provides cyber, intelligence and computing solutions — payment-fraud defense, AI security, and software built in El Paso, Texas. Launching soon.">
 
-  <!-- Open Graph tags control how the link looks when shared on social media. -->
+  <!-- Canonical URL: the one official address of this page. Search engines
+       use it to avoid treating copies/mirrors as separate pages. When the
+       esnak.ai domain is connected (planned Jan 15), update this URL, the
+       og:url below, sitemap.xml and robots.txt to the new domain. -->
+  <link rel="canonical" href="https://obed-sketch.github.io/esnak-website/">
+
+  <!-- theme-color tints the browser chrome on phones to match our navy. -->
+  <meta name="theme-color" content="#0b1020">
+
+  <!-- Open Graph tags control how the link looks when shared on social media.
+       og:image MUST be an absolute URL (starting https://) — social sites
+       cannot resolve relative paths like "assets/...". -->
   <meta property="og:title" content="Esnak — Cyber, Intelligence and Computing Solutions">
   <meta property="og:description" content="Payment-fraud defense, AI security, and software. Built in El Paso, Texas. Launching soon.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/el-paso-sunrise.jpg">
+  <meta property="og:url" content="https://obed-sketch.github.io/esnak-website/">
+  <meta property="og:site_name" content="Esnak">
+  <meta property="og:image" content="https://obed-sketch.github.io/esnak-website/assets/el-paso-sunrise.jpg">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1280">
+  <meta property="og:image:alt" content="Sunrise over the Franklin Mountains in El Paso, Texas">
+
+  <!-- Twitter/X card: summary_large_image = big sunrise banner when shared. -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Esnak — Cyber, Intelligence and Computing Solutions">
+  <meta name="twitter:description" content="Payment-fraud defense, AI security, and software. Built in El Paso, Texas. Launching soon.">
+  <meta name="twitter:image" content="https://obed-sketch.github.io/esnak-website/assets/el-paso-sunrise.jpg">
+  <meta name="twitter:image:alt" content="Sunrise over the Franklin Mountains in El Paso, Texas">
+
+  <!-- Structured data (JSON-LD): machine-readable facts about Esnak for
+       search engines. Deliberately NO address or phone number here. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Esnak",
+    "slogan": "Cyber, Intelligence and Computing Solutions",
+    "url": "https://obed-sketch.github.io/esnak-website/",
+    "logo": "https://obed-sketch.github.io/esnak-website/assets/el-paso-sunrise.jpg",
+    "founder": { "@type": "Person", "name": "Obed Mireku" },
+    "sameAs": [
+      "https://github.com/Obed-sketch",
+      "https://www.youtube.com/@ObedsCybersecurityChannel",
+      "https://obed-sketch.github.io"
+    ]
+  }
+  </script>
+
+  <!-- Preload the hero image: tells the browser "fetch this first", so the
+       sunrise appears quickly instead of popping in late. -->
+  <link rel="preload" as="image" href="assets/el-paso-sunrise.jpg" fetchpriority="high">
+
+  <!-- ======================================================================
+       ANALYTICS — DISABLED BY DEFAULT (no account exists yet)
+       GoatCounter is free for small sites, privacy-friendly (no cookies,
+       no tracking people across sites). To enable (about 2 minutes):
+         1. Sign up free at https://www.goatcounter.com and pick a code,
+            e.g. "esnak"  ->  your dashboard is esnak.goatcounter.com
+         2. Uncomment the script tag below (remove the comment markers)
+         3. Replace YOURCODE with your real code
+       Do NOT invent a code — a wrong code sends data to a stranger.
+  <script data-goatcounter="https://YOURCODE.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+       ====================================================================== -->
 
   <!-- A tiny inline SVG favicon (the icon in the browser tab): a gold "e"
        on dark navy. Data URIs let us skip a separate icon file for now. -->
@@ -50,6 +109,10 @@
 </head>
 
 <body>
+
+  <!-- Skip link: keyboard/screen-reader users can jump straight past the
+       navigation to the content. Invisible until it receives focus. -->
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ======================================================================
        HEADER / NAVIGATION
@@ -77,7 +140,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
 
     <!-- ====================================================================
          HERO — the big first screen.
@@ -85,7 +148,7 @@
          a dark gradient overlay so white text stays readable on top of it.
          ==================================================================== -->
     <section class="hero">
-      <img class="hero-bg" src="assets/el-paso-sunrise.jpg" alt="Sunrise over the Franklin Mountains in El Paso, Texas">
+      <img class="hero-bg" src="assets/el-paso-sunrise.jpg" alt="Sunrise over the Franklin Mountains in El Paso, Texas" width="1920" height="1280" fetchpriority="high" decoding="async">
       <div class="container hero-inner">
         <!-- Small pill badge above the headline. -->
         <p class="badge reveal">● Launching soon — El Paso, Texas</p>
@@ -471,21 +534,54 @@
     </section>
 
     <!-- ====================================================================
-         CONTACT PLACEHOLDER
-         Honest placeholder: no fake form. A real contact channel opens at
-         launch (planned: a chat box, with no phone number
-         published).
+         CONTACT — message form + chat bubble (bottom-right)
+         Messages POST to a relay (a free Cloudflare Worker) that forwards
+         them to the founder's Telegram — see RELAY_URL in js/main.js and
+         the activation steps in README.md. No phone number or email
+         address is published anywhere on this page.
          ==================================================================== -->
     <section class="section" id="contact">
-      <div class="container narrow center">
+      <div class="container narrow">
         <p class="eyebrow reveal">Contact</p>
-        <h2 class="reveal">Contact opens <span class="accent">at launch</span></h2>
+        <h2 class="reveal">Message <span class="accent">Esnak</span></h2>
         <p class="section-sub reveal">
-          Esnak is not taking clients yet. Until launch, follow the work in
-          public — the toolkit, the books and the channel are all open.
+          Messages relay straight to the founder. Esnak is launching soon
+          for client engagements — until then, questions about the research,
+          the open-source toolkit, the books and the channel are welcome.
         </p>
-        <div class="hero-actions center reveal">
-          <a class="btn btn-primary" href="https://github.com/Obed-sketch/Esnak-Payment-Fraud-Defense-Toolkit" target="_blank" rel="noopener">GitHub ↗</a>
+
+        <!-- novalidate = we do our own friendly validation in js/main.js
+             instead of the browser's default popups. The hidden "_honey"
+             field is a honeypot: humans never see it, spam bots fill it,
+             and the relay silently drops those submissions. -->
+        <form id="contact-form" class="contact-form reveal" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="cf-name">Your name</label>
+              <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120">
+            </div>
+            <div class="field">
+              <label for="cf-email">Your email (for the reply)</label>
+              <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="200">
+            </div>
+          </div>
+          <div class="field">
+            <label for="cf-org">Organization <span class="optional">(optional)</span></label>
+            <input id="cf-org" name="organization" type="text" autocomplete="organization" maxlength="160">
+          </div>
+          <div class="field">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" required maxlength="4000" rows="5"></textarea>
+          </div>
+          <div class="hp" aria-hidden="true"><label>Leave this field empty<input name="_honey" type="text" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn btn-primary" type="submit">Send message</button>
+          <!-- role="status" + aria-live: screen readers announce the result. -->
+          <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
+          <p class="form-note">Your message goes to the founder. No phone number is published — your email is only used to reply.</p>
+        </form>
+
+        <div class="hero-actions reveal">
+          <a class="btn btn-ghost dark" href="https://github.com/Obed-sketch/Esnak-Payment-Fraud-Defense-Toolkit" target="_blank" rel="noopener">GitHub ↗</a>
           <a class="btn btn-ghost dark" href="https://www.youtube.com/@ObedsCybersecurityChannel" target="_blank" rel="noopener">YouTube ↗</a>
         </div>
       </div>
@@ -510,6 +606,50 @@
       <p class="footer-note">© <span id="year">2026</span> Esnak. Built with plain HTML, CSS and JavaScript.</p>
     </div>
   </footer>
+
+
+  <!-- ======================================================================
+       CHAT BUBBLE — floating "Message Esnak" button + panel.
+       Same relay as the contact form above (js/main.js, JOB 4). The panel
+       is a dialog for assistive tech: aria-expanded tracks open/closed,
+       Escape closes it, and focus returns to the bubble afterwards.
+       ====================================================================== -->
+  <button class="chat-fab" id="chat-fab" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="chat-panel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    Message Esnak
+  </button>
+
+  <div class="chat-panel" id="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-title">
+    <div class="chat-head">
+      <b id="chat-title"><span class="chat-dot" aria-hidden="true"></span>Esnak</b>
+      <button class="chat-close" id="chat-close" type="button" aria-label="Close chat">&times;</button>
+    </div>
+    <div class="chat-body">
+      <div class="chat-bubble">Welcome to Esnak — cyber, intelligence and computing solutions, launching soon from El Paso. Leave a message and it relays to the founder; replies come by email.</div>
+      <form id="chat-form" novalidate>
+        <div class="field">
+          <label for="ch-name">Your name</label>
+          <input id="ch-name" name="name" type="text" autocomplete="name" required maxlength="120">
+        </div>
+        <div class="field">
+          <label for="ch-email">Your email (for the reply)</label>
+          <input id="ch-email" name="email" type="email" autocomplete="email" required maxlength="200">
+        </div>
+        <div class="field">
+          <label for="ch-org">Organization <span class="optional">(optional)</span></label>
+          <input id="ch-org" name="organization" type="text" autocomplete="organization" maxlength="160">
+        </div>
+        <div class="field">
+          <label for="ch-message">Message</label>
+          <textarea id="ch-message" name="message" required maxlength="4000" rows="4"></textarea>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Leave this field empty<input name="_honey" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn btn-primary chat-send" type="submit">Send</button>
+        <p class="form-status" id="ch-status" role="status" aria-live="polite"></p>
+        <p class="form-note">Your message relays to the founder. No phone number is published.</p>
+      </form>
+    </div>
+  </div>
 
   <!-- JavaScript loads last so the page content appears first.
        "defer" = download now, run after the HTML is parsed. -->

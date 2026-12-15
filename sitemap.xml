@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  sitemap.xml — a machine-readable list of this site's pages for search
+  engines. One page for now. When esnak.ai is connected (planned Jan 15),
+  change the <loc> below to https://esnak.ai/ and update robots.txt,
+  the canonical link and og:url in index.html to match.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://obed-sketch.github.io/esnak-website/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

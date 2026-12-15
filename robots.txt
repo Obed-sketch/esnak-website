@@ -1,0 +1,8 @@
+# robots.txt — instructions for search-engine crawlers.
+# Allow everything on this public preview site, and point crawlers at
+# the sitemap. When esnak.ai is connected (planned Jan 15), update the
+# Sitemap URL below to https://esnak.ai/sitemap.xml
+User-agent: *
+Allow: /
+
+Sitemap: https://obed-sketch.github.io/esnak-website/sitemap.xml

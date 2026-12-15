@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!--
+  ESNAK — 404.html
+  GitHub Pages serves this file automatically when a visitor asks for a
+  page that does not exist. It is self-contained (inline CSS) so it still
+  looks right even if the broken URL was deep inside the site, where
+  relative links to css/style.css might not resolve.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page not found — Esnak</title>
+  <meta name="description" content="That page does not exist. Esnak provides cyber, intelligence and computing solutions — launching soon from El Paso, Texas.">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' fill='%23e8a33d' text-anchor='middle'%3Ee%3C/text%3E%3C/svg%3E">
+  <style>
+    /* Same design tokens as css/style.css, inlined for reliability. */
+    :root {
+      --bg: #0b1020; --panel: #131c33; --border: #24304f;
+      --text: #f2ede4; --muted: #a8b0c4;
+      --accent: #e8a33d; --accent-2: #f5c15c;
+      --font: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      --font-display: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100svh;
+      display: grid; place-items: center;
+      background: var(--bg); color: var(--text);
+      font-family: var(--font); line-height: 1.6;
+      padding: 2rem 1.25rem; text-align: center;
+    }
+    .card {
+      max-width: 560px; background: var(--panel);
+      border: 1px solid var(--border); border-radius: 16px;
+      padding: 2.5rem 2rem;
+    }
+    .wordmark { font-family: var(--font-display); font-size: 1.6rem; margin: 0 0 1rem; }
+    .wordmark-dot { color: var(--accent); }
+    h1 { font-family: var(--font-display); font-weight: 600; margin: 0 0 0.75rem; }
+    .accent { color: var(--accent); }
+    p { color: var(--muted); margin: 0 0 1.5rem; }
+    a.btn {
+      display: inline-block; background: var(--accent); color: #14100a;
+      font-weight: 700; text-decoration: none;
+      padding: 0.8rem 1.5rem; border-radius: 999px;
+    }
+    a.btn:hover { filter: brightness(1.08); }
+    a:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p class="wordmark">esnak<span class="wordmark-dot">.</span></p>
+    <h1>404 — page <span class="accent">not found</span></h1>
+    <p>That page does not exist (yet). Esnak provides cyber, intelligence
+       and computing solutions — launching soon from El Paso, Texas.</p>
+    <!-- Absolute path back to the site root. When esnak.ai is connected,
+         this still works: "/" is the domain root either way. -->
+    <a class="btn" href="/esnak-website/">Back to the Esnak homepage</a>
+  </main>
+</body>
+</html>

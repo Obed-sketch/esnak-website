@@ -21,10 +21,14 @@ where Esnak is being built.
 ```
 esnak-website/
 ├── index.html                  ← the one page: all content lives here
+├── 404.html                    ← "page not found" page (GitHub Pages serves it)
+├── sitemap.xml                 ← page list for search engines
+├── robots.txt                  ← crawler instructions + sitemap pointer
 ├── css/
 │   └── style.css               ← all styling: colours, layout, responsive rules
 ├── js/
-│   └── main.js                 ← behaviour: mobile menu, scroll animation, year
+│   └── main.js                 ← behaviour: menu, scroll animation, year,
+│                                 contact form + chat bubble relay
 ├── assets/
 │   ├── el-paso-sunrise.jpg             ← hero image (Franklin Mountains sunrise)
 │   ├── book-ai-ml-cybersecurity.jpg    ← book cover (Publications)
@@ -52,8 +56,9 @@ The three-layer rule of the web:
    `--accent` and reloading). Then see how flexbox lays out the nav, how
    CSS grid makes the card columns, and how the `@media` query at the
    bottom rebuilds the layout for phones.
-3. **`js/main.js`** — three small jobs, each commented: mobile menu toggle,
-   scroll-reveal with `IntersectionObserver`, and the automatic footer year.
+3. **`js/main.js`** — four small jobs, each commented: mobile menu toggle,
+   scroll-reveal with `IntersectionObserver`, the automatic footer year,
+   and the contact form + chat bubble message relay.
 
 **Run it locally:** just open `index.html` in a browser, or serve the folder:
 
@@ -118,6 +123,44 @@ Cover images in `assets/` are web-optimized copies (480px wide) of the
 Kindle covers, so the page stays fast. In the CSS (section 5c),
 `.book-cover` uses `aspect-ratio: 5 / 8` so all cover boxes match, and
 flexbox pushes each Amazon link to the bottom of its card.
+
+## Contact, chat, analytics, SEO — what was added & how to activate
+
+**Contact form + "Message Esnak" chat bubble.** Both forms (Contact
+section and the floating bubble) POST JSON to a relay — a free Cloudflare
+Worker that forwards messages to the founder's Telegram, the same relay
+planned for the portfolio site. Fields: name, email (for the reply),
+organization (optional), message, plus an invisible honeypot that traps
+spam bots. No phone number or email address is published anywhere.
+
+*Activation (after the Telegram bot + Worker exist):* in `js/main.js`
+(JOB 4), replace the placeholder `RELAY_URL`
+(`https://REPLACE-WITH-YOUR-WORKER.workers.dev/message`) with the deployed
+Worker URL. The Worker must allow CORS from
+`https://obed-sketch.github.io` (and later `https://esnak.ai`). Until the
+placeholder is replaced, the forms validate and then honestly tell the
+visitor the channel is being connected — they never fake a "sent".
+
+**Analytics (ready, disabled).** A GoatCounter snippet sits commented-out
+in the `<head>` of `index.html`. GoatCounter is free for small sites and
+privacy-friendly (no cookies). To enable: sign up at
+https://www.goatcounter.com, pick a code, uncomment the script tag and
+replace `YOURCODE` with the real code. Never invent a code.
+
+**SEO & sharing.** Canonical URL, theme-color, Open Graph + Twitter card
+tags (absolute hero-image URL, so shares show the sunrise banner), and
+JSON-LD `Organization` structured data (name, slogan, founder, sameAs
+links — deliberately no address or phone). Plus `sitemap.xml`,
+`robots.txt`, and a branded `404.html`.
+
+**Polish.** Skip-to-content link, visible keyboard focus rings, aria
+labels/state on the chat dialog, hero image preloaded with width/height
+set (no layout shift), system font stack (no web-font download delay).
+
+**When esnak.ai is connected (planned Jan 15):** update the canonical
+link, `og:url`, JSON-LD `url`, `sitemap.xml`, `robots.txt`, and the 404
+home link (`/esnak-website/` → `/`) to the new domain, and add the
+domain to the relay Worker's CORS allow-list.
 
 ## How GitHub Pages hosting works
 

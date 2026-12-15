@@ -604,3 +604,34 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 @media (prefers-reduced-motion: reduce) {
   .chat-fab:hover { filter: none; }
 }
+
+/* --------------------------------------------------------------------------
+   10. INSIGHTS, NEWSLETTER, FREE ALE TOOL (Built In-inspired)
+   Topic chips + metadata make content scannable; the calculator is a
+   two-column grid that collapses to one column on phones.
+   -------------------------------------------------------------------------- */
+.chip { display:inline-block; border:1px solid var(--accent); color:var(--accent-2);
+  border-radius:999px; padding:0.15rem 0.7rem; font-size:0.78rem; font-weight:700;
+  letter-spacing:0.04em; text-transform:uppercase; margin-bottom:0.7rem; }
+.card-meta { color:var(--muted); font-size:0.85rem; margin:0.6rem 0; }
+.expert-card { display:flex; gap:1.2rem; align-items:flex-start; margin-top:1.5rem; }
+.expert-avatar { flex:0 0 auto; width:72px; height:72px; border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#1a1206;
+  display:grid; place-items:center; font-family:var(--font-display);
+  font-size:1.5rem; font-weight:700; }
+.newsletter-card { margin-top:1.5rem; }
+.newsletter-form { display:grid; gap:0.7rem; margin-top:1rem; }
+.newsletter-row { display:flex; gap:0.6rem; flex-wrap:wrap; }
+.newsletter-form input[type="email"] { flex:1 1 240px; background:var(--bg-alt);
+  border:1px solid var(--border); border-radius:10px; color:var(--text);
+  padding:0.75rem 0.9rem; font:inherit; }
+.footer-newsletter { max-width:520px; margin:1.2rem auto; text-align:left; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+.ale-form { display:grid; gap:1rem; align-content:start; }
+.ale-results dl { display:grid; gap:0.8rem; margin:1rem 0; }
+.ale-results dl div { display:flex; justify-content:space-between; gap:1rem;
+  border-bottom:1px solid var(--border); padding-bottom:0.5rem; }
+.ale-results dt { color:var(--muted); }
+.ale-results dd { font-weight:700; white-space:nowrap; }
+.ale-net dd { color:var(--accent-2); font-size:1.15rem; }
+@media (max-width:560px){ .expert-card{flex-direction:column;} }

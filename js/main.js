@@ -6,6 +6,8 @@
      2. Scroll-reveal animation (sections fade in as you scroll)
      3. Automatic copyright year in the footer
      4. Contact form + chat bubble (message relay to the founder)
+     5. Newsletter signup (Esnak Threat Brief)
+     6. Free ALE risk calculator
 
    The whole file is wrapped in an IIFE — an immediately-invoked function
    expression: (function () { ... })();
@@ -187,5 +189,84 @@
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && panel.classList.contains("open")) setOpen(false);
     });
+  }
+
+  /* ------------------------------------------------------------------------
+     JOB 5 — Newsletter signup ("Esnak Threat Brief")
+     Same relay + honest placeholder state as JOB 4; source=newsletter
+     tells the founder these are subscribers, not messages.
+     ------------------------------------------------------------------------ */
+  document.querySelectorAll("form[data-newsletter]").forEach(function (form) {
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var status = form.querySelector(".form-status");
+      var data = new FormData(form);
+      var email = (data.get("email") || "").toString().trim();
+      var honeypot = (data.get("_honey") || "").toString();
+      status.className = "form-status";
+      if (!validEmail(email)) {
+        status.textContent = "Please add a valid email address.";
+        status.classList.add("err"); return;
+      }
+      if (RELAY_URL.indexOf("REPLACE-WITH-YOUR-WORKER") !== -1) {
+        status.textContent = "The Threat Brief signup is being connected — check back soon.";
+        status.classList.add("err"); return;
+      }
+      var btn = form.querySelector("button[type=submit]");
+      btn.disabled = true; status.textContent = "Subscribing…";
+      fetch(RELAY_URL, { method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: "Threat Brief subscriber", email: email,
+          organization: "", message: "Subscribe to Esnak Threat Brief",
+          honeypot: honeypot, source: "newsletter" })
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (body) {
+          if (!res.ok || body.ok === false) throw new Error(body.error || ("HTTP " + res.status));
+          form.reset();
+          status.textContent = "Subscribed — me daa se! First brief lands next month.";
+          status.classList.add("ok");
+        });
+      }).catch(function (err) {
+        console.error("Newsletter relay error:", err);
+        status.textContent = "Sorry, that didn't go through. Please try again.";
+        status.classList.add("err");
+      }).finally(function () { btn.disabled = false; });
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     JOB 6 — Free ALE calculator (pure browser math, nothing is sent)
+     Mirrors ale_calculator.py in the open-source toolkit:
+       SLE = asset value x exposure factor
+       ALE = SLE x annual rate of occurrence
+       net benefit = (ALE before - ALE after) - safeguard cost
+     ------------------------------------------------------------------------ */
+  var aleIds = ["ale-av","ale-ef","ale-aro","ale-cost","ale-ef2","ale-aro2"];
+  var aleEls = aleIds.map(function (id) { return document.getElementById(id); });
+  if (aleEls.every(Boolean)) {
+    var money = function (n) {
+      return n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+    };
+    var calcAle = function () {
+      var v = aleEls.map(function (el) { return parseFloat(el.value); });
+      var status = document.getElementById("ale-status");
+      var bad = v.some(function (n) { return isNaN(n) || n < 0; }) || v[1] > 100 || v[4] > 100;
+      if (bad) {
+        status.textContent = "Please use numbers of 0 or more; exposure factors are percentages up to 100.";
+        status.className = "form-status err"; return;
+      }
+      status.textContent = ""; status.className = "form-status";
+      var sle = v[0] * v[1] / 100, ale = sle * v[2];
+      var sle2 = v[0] * v[4] / 100, ale2 = sle2 * v[5];
+      var removed = ale - ale2, net = removed - v[3];
+      document.getElementById("out-sle").textContent = money(sle);
+      document.getElementById("out-ale").textContent = money(ale) + " / year";
+      document.getElementById("out-sle2").textContent = money(sle2);
+      document.getElementById("out-ale2").textContent = money(ale2) + " / year";
+      document.getElementById("out-removed").textContent = money(removed) + " / year";
+      document.getElementById("out-net").textContent = money(net) + " / year";
+    };
+    aleEls.forEach(function (el) { el.addEventListener("input", calcAle); });
+    calcAle(); // show the video example numbers on load
   }
 })();

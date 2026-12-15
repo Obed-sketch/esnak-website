@@ -30,19 +30,47 @@
   var links = document.getElementById("navLinks");
 
   if (toggle && links) {
-    toggle.addEventListener("click", function () {
-      var isOpen = links.classList.toggle("open");
+    /* One place that sets menu state, so the panel class, the ARIA
+       attributes and the page scroll lock can never disagree. */
+    function setMenu(isOpen) {
+      links.classList.toggle("open", isOpen);
       toggle.setAttribute("aria-expanded", String(isOpen));
       toggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+      /* Lock background scroll while open; the panel itself scrolls. */
+      document.body.classList.toggle("nav-open", isOpen);
+      if (isOpen) { links.scrollTop = 0; } /* always start at the top */
+    }
+    function menuIsOpen() { return links.classList.contains("open"); }
+
+    toggle.addEventListener("click", function () {
+      setMenu(!menuIsOpen());
     });
 
-    /* Close the menu after tapping a link, so it doesn't cover the
+    /* Close after tapping a link, so the panel doesn't cover the
        section the visitor just jumped to. */
     links.addEventListener("click", function (event) {
-      if (event.target.tagName === "A") {
-        links.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
+      if (event.target.closest("a")) { setMenu(false); }
+    });
+
+    /* Close on Escape and return focus to the button. */
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && menuIsOpen()) {
+        setMenu(false);
+        toggle.focus();
       }
+    });
+
+    /* Close when tapping anywhere outside the header nav. */
+    document.addEventListener("click", function (event) {
+      if (menuIsOpen() && !event.target.closest(".site-header")) {
+        setMenu(false);
+      }
+    });
+
+    /* If the screen grows past the mobile breakpoint (rotate/resize),
+       reset to the desktop state so no scroll lock lingers. */
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 860 && menuIsOpen()) { setMenu(false); }
     });
   }
 
